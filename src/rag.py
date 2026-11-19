@@ -1,5 +1,6 @@
 import config
 import llm
+import retrieval
 
 
 def ambil_chunk(pertanyaan, chunks, k=config.JUMLAH_CHUNK):
@@ -15,7 +16,8 @@ def ambil_chunk(pertanyaan, chunks, k=config.JUMLAH_CHUNK):
     Keluaran berupa list chunk terurut dari yang paling relevan.
     Metode retrieval ditentukan oleh kelompok.
     """
-    raise NotImplementedError("ambil_chunk belum diimplementasikan")
+    # tiap chunk dapat kolom skor dan kemiripan, bisa dipakai buat abstain
+    return retrieval.cari(pertanyaan, chunks, k)
 
 
 def buat_jawaban(pertanyaan, chunk_terambil):
