@@ -1,0 +1,28 @@
+S6 - Data Individu Pasar Villager Komunitas
+
+# villager_andi
+villager_andi (Andi) adalah seorang Villager. Profesi villager_andi (hasProfession) adalah librarian_profession_1, yaitu individu bertipe LibrarianProfession. Level perdagangan (tradingLevel) villager_andi adalah 4. villager_andi menawarkan (offersTrade) dua penawaran yang berbeda, yaitu book_offer_1 dan book_offer_2. Keduanya adalah penawaran bertipe BookTradeOffer, yaitu penawaran buku. villager_andi memegang izin (hasPermit) permit_1 yang bertipe ValidPermit.
+
+# villager_budi
+villager_budi (Budi) adalah seorang Villager. Profesi villager_budi (hasProfession) adalah farmer_profession_1, yaitu individu bertipe FarmerProfession. Level perdagangan (tradingLevel) villager_budi adalah 2. villager_budi menawarkan (offersTrade) satu penawaran, yaitu food_offer_1, penawaran bertipe TradeOffer biasa yang menawarkan makanan.
+
+# villager_citra
+villager_citra (Citra) adalah seorang Villager. Level perdagangan (tradingLevel) villager_citra adalah 5. villager_citra memegang izin (hasPermit) permit_2 yang bertipe ValidPermit. Profesi villager_citra tidak tercatat.
+
+# villager_deni
+villager_deni (Deni) adalah seorang Villager. Level perdagangan (tradingLevel) villager_deni adalah 1. Status villager_deni adalah suspended, artinya villager_deni sedang ditangguhkan dari pasar komunitas.
+
+# Daftar izin pasar komunitas
+permit_registry adalah daftar izin resmi pasar komunitas dan dinyatakan lengkap. Izin yang tercatat (registeredIn) di permit_registry hanya permit_1. permit_1 dan permit_2 bertipe ValidPermit.
+
+# player_eka
+player_eka (Eka) adalah seorang Player. player_eka memakai izin (usesPermit) permit_unregistered saat bertransaksi di pasar komunitas. permit_unregistered bertipe ValidPermit, tetapi tidak tercatat di permit_registry.
+
+# player_fajar
+player_fajar (Fajar) adalah seorang Player. Saldo emerald (inventory_balance) player_fajar adalah 5 emerald.
+
+# Harga dan pembelian buku
+Di pasar komunitas, harga satuan buku adalah 2 emerald per buku. Kuantitas pembelian buku yang diperiksa adalah 3 buku per transaksi.
+
+# player_gita
+player_gita (Gita) adalah seorang Player. player_gita tercatat melakukan lima transaksi, yaitu tx_1 pada 4 November 2026, tx_2 pada 2 November 2026, tx_3 pada 2 November 2026, tx_4 pada 3 November 2026, dan tx_5 pada 3 November 2026. Kelima transaksi berada pada periode mingguan 2026-W45. Tidak ada transaksi player_gita yang ditandai tidak valid (transactionIsValid false).

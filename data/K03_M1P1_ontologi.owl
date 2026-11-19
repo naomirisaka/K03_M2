@@ -1,0 +1,984 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns="https://example.org/minecraft-villager-trading#"
+     xml:base="https://example.org/minecraft-villager-trading"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+     xmlns:dcterms="http://purl.org/dc/terms/">
+    <owl:Ontology rdf:about="https://example.org/minecraft-villager-trading#ontology">
+        <dcterms:title>Minecraft Villager &amp; Trading Ontology</dcterms:title>
+        <rdfs:comment>Baseline assessment ontology based on rules R1-R17 and CQ1-CQ11. R15-R17 are represented as vocabulary/data only, operational checks belong in Prolog.</rdfs:comment>
+    </owl:Ontology>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Annotation properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://purl.org/dc/terms/title -->
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/title"/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Object Properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- https://example.org/minecraft-villager-trading#activeProfessionIn -->
+
+    <owl:ObjectProperty rdf:about="https://example.org/minecraft-villager-trading#activeProfessionIn">
+        <rdfs:domain rdf:resource="https://example.org/minecraft-villager-trading#Villager"/>
+        <rdfs:range rdf:resource="https://example.org/minecraft-villager-trading#Snapshot"/>
+        <rdfs:comment>R10</rdfs:comment>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://example.org/minecraft-villager-trading#containsItem -->
+
+    <owl:ObjectProperty rdf:about="https://example.org/minecraft-villager-trading#containsItem">
+        <rdfs:domain rdf:resource="https://example.org/minecraft-villager-trading#Inventory"/>
+        <rdfs:range rdf:resource="https://example.org/minecraft-villager-trading#InventoryItem"/>
+        <rdfs:comment>R16</rdfs:comment>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://example.org/minecraft-villager-trading#earnsBonus -->
+
+    <owl:ObjectProperty rdf:about="https://example.org/minecraft-villager-trading#earnsBonus">
+        <rdfs:domain rdf:resource="https://example.org/minecraft-villager-trading#Player"/>
+        <rdfs:range rdf:resource="https://example.org/minecraft-villager-trading#WeeklyBonus"/>
+        <rdfs:comment>R17</rdfs:comment>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://example.org/minecraft-villager-trading#hasInventory -->
+
+    <owl:ObjectProperty rdf:about="https://example.org/minecraft-villager-trading#hasInventory">
+        <rdfs:domain rdf:resource="https://example.org/minecraft-villager-trading#Player"/>
+        <rdfs:range rdf:resource="https://example.org/minecraft-villager-trading#Inventory"/>
+        <rdfs:comment>R16</rdfs:comment>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://example.org/minecraft-villager-trading#hasJobSiteBlock -->
+
+    <owl:ObjectProperty rdf:about="https://example.org/minecraft-villager-trading#hasJobSiteBlock">
+        <rdfs:domain rdf:resource="https://example.org/minecraft-villager-trading#Villager"/>
+        <rdfs:range rdf:resource="https://example.org/minecraft-villager-trading#JobSiteBlock"/>
+        <rdfs:comment>R4</rdfs:comment>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://example.org/minecraft-villager-trading#hasPermit -->
+
+    <owl:ObjectProperty rdf:about="https://example.org/minecraft-villager-trading#hasPermit">
+        <rdfs:domain rdf:resource="https://example.org/minecraft-villager-trading#Trader"/>
+        <rdfs:range rdf:resource="https://example.org/minecraft-villager-trading#Permit"/>
+        <rdfs:comment>R13</rdfs:comment>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://example.org/minecraft-villager-trading#hasProfession -->
+
+    <owl:ObjectProperty rdf:about="https://example.org/minecraft-villager-trading#hasProfession">
+        <owl:inverseOf rdf:resource="https://example.org/minecraft-villager-trading#isProfessionOf"/>
+        <rdfs:domain rdf:resource="https://example.org/minecraft-villager-trading#Villager"/>
+        <rdfs:range rdf:resource="https://example.org/minecraft-villager-trading#Profession"/>
+        <rdfs:comment>R5, R6</rdfs:comment>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://example.org/minecraft-villager-trading#hasSnapshot -->
+
+    <owl:ObjectProperty rdf:about="https://example.org/minecraft-villager-trading#hasSnapshot">
+        <rdfs:domain rdf:resource="https://example.org/minecraft-villager-trading#Villager"/>
+        <rdfs:range rdf:resource="https://example.org/minecraft-villager-trading#Snapshot"/>
+        <rdfs:comment>R10</rdfs:comment>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://example.org/minecraft-villager-trading#hasTransaction -->
+
+    <owl:ObjectProperty rdf:about="https://example.org/minecraft-villager-trading#hasTransaction">
+        <rdfs:domain rdf:resource="https://example.org/minecraft-villager-trading#Player"/>
+        <rdfs:range rdf:resource="https://example.org/minecraft-villager-trading#Transaction"/>
+        <rdfs:comment>R17</rdfs:comment>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://example.org/minecraft-villager-trading#hasValidPermit -->
+
+    <owl:ObjectProperty rdf:about="https://example.org/minecraft-villager-trading#hasValidPermit">
+        <rdfs:domain rdf:resource="https://example.org/minecraft-villager-trading#Trader"/>
+        <rdfs:range rdf:resource="https://example.org/minecraft-villager-trading#ValidPermit"/>
+        <rdfs:comment>R13</rdfs:comment>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://example.org/minecraft-villager-trading#involvesOffer -->
+
+    <owl:ObjectProperty rdf:about="https://example.org/minecraft-villager-trading#involvesOffer">
+        <rdfs:domain rdf:resource="https://example.org/minecraft-villager-trading#Transaction"/>
+        <rdfs:range rdf:resource="https://example.org/minecraft-villager-trading#TradeOffer"/>
+        <rdfs:comment>R16</rdfs:comment>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://example.org/minecraft-villager-trading#isCommunityMarket -->
+
+    <owl:ObjectProperty rdf:about="https://example.org/minecraft-villager-trading#isCommunityMarket">
+        <rdfs:domain rdf:resource="https://example.org/minecraft-villager-trading#Market"/>
+        <rdfs:range rdf:resource="https://example.org/minecraft-villager-trading#CommunityMarket"/>
+        <rdfs:comment>R13-R15</rdfs:comment>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://example.org/minecraft-villager-trading#isProfessionOf -->
+
+    <owl:ObjectProperty rdf:about="https://example.org/minecraft-villager-trading#isProfessionOf">
+        <rdfs:domain rdf:resource="https://example.org/minecraft-villager-trading#Profession"/>
+        <rdfs:range rdf:resource="https://example.org/minecraft-villager-trading#Villager"/>
+        <rdfs:comment>R5, R6</rdfs:comment>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://example.org/minecraft-villager-trading#occursDuring -->
+
+    <owl:ObjectProperty rdf:about="https://example.org/minecraft-villager-trading#occursDuring">
+        <rdfs:domain rdf:resource="https://example.org/minecraft-villager-trading#Transaction"/>
+        <rdfs:range rdf:resource="https://example.org/minecraft-villager-trading#WeeklyPeriod"/>
+        <rdfs:comment>R17</rdfs:comment>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://example.org/minecraft-villager-trading#occursInMarket -->
+
+    <owl:ObjectProperty rdf:about="https://example.org/minecraft-villager-trading#occursInMarket">
+        <rdfs:domain rdf:resource="https://example.org/minecraft-villager-trading#Transaction"/>
+        <rdfs:range rdf:resource="https://example.org/minecraft-villager-trading#Market"/>
+        <rdfs:comment>R15</rdfs:comment>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://example.org/minecraft-villager-trading#offeredBy -->
+
+    <owl:ObjectProperty rdf:about="https://example.org/minecraft-villager-trading#offeredBy">
+        <owl:inverseOf rdf:resource="https://example.org/minecraft-villager-trading#offersTrade"/>
+        <rdfs:domain rdf:resource="https://example.org/minecraft-villager-trading#TradeOffer"/>
+        <rdfs:range rdf:resource="https://example.org/minecraft-villager-trading#Villager"/>
+        <rdfs:comment>R9</rdfs:comment>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://example.org/minecraft-villager-trading#offersTrade -->
+
+    <owl:ObjectProperty rdf:about="https://example.org/minecraft-villager-trading#offersTrade">
+        <rdfs:domain rdf:resource="https://example.org/minecraft-villager-trading#Villager"/>
+        <rdfs:range rdf:resource="https://example.org/minecraft-villager-trading#TradeOffer"/>
+        <rdfs:comment>R8, R9, R11</rdfs:comment>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://example.org/minecraft-villager-trading#participatesIn -->
+
+    <owl:ObjectProperty rdf:about="https://example.org/minecraft-villager-trading#participatesIn">
+        <rdfs:domain rdf:resource="https://example.org/minecraft-villager-trading#Transaction"/>
+        <rdfs:range rdf:resource="https://example.org/minecraft-villager-trading#Player"/>
+        <rdfs:comment>R15-R17</rdfs:comment>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://example.org/minecraft-villager-trading#registeredIn -->
+
+    <owl:ObjectProperty rdf:about="https://example.org/minecraft-villager-trading#registeredIn">
+        <rdfs:domain rdf:resource="https://example.org/minecraft-villager-trading#Permit"/>
+        <rdfs:range rdf:resource="https://example.org/minecraft-villager-trading#PermitRegistry"/>
+        <rdfs:comment>R15</rdfs:comment>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://example.org/minecraft-villager-trading#representsItem -->
+
+    <owl:ObjectProperty rdf:about="https://example.org/minecraft-villager-trading#representsItem">
+        <rdfs:domain rdf:resource="https://example.org/minecraft-villager-trading#InventoryItem"/>
+        <rdfs:range rdf:resource="https://example.org/minecraft-villager-trading#Item"/>
+        <rdfs:comment>R16</rdfs:comment>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://example.org/minecraft-villager-trading#requiresItem -->
+
+    <owl:ObjectProperty rdf:about="https://example.org/minecraft-villager-trading#requiresItem">
+        <rdfs:domain rdf:resource="https://example.org/minecraft-villager-trading#TradeOffer"/>
+        <rdfs:range rdf:resource="https://example.org/minecraft-villager-trading#Item"/>
+        <rdfs:comment>R16</rdfs:comment>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://example.org/minecraft-villager-trading#usesPermit -->
+
+    <owl:ObjectProperty rdf:about="https://example.org/minecraft-villager-trading#usesPermit">
+        <rdfs:domain rdf:resource="https://example.org/minecraft-villager-trading#Player"/>
+        <rdfs:range rdf:resource="https://example.org/minecraft-villager-trading#Permit"/>
+        <rdfs:comment>R15</rdfs:comment>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Data properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- https://example.org/minecraft-villager-trading#bonusThreshold -->
+
+    <owl:DatatypeProperty rdf:about="https://example.org/minecraft-villager-trading#bonusThreshold">
+        <rdfs:domain rdf:resource="https://example.org/minecraft-villager-trading#WeeklyBonus"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+        <rdfs:comment>R17</rdfs:comment>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://example.org/minecraft-villager-trading#isPermitValid -->
+
+    <owl:DatatypeProperty rdf:about="https://example.org/minecraft-villager-trading#isPermitValid">
+        <rdfs:domain rdf:resource="https://example.org/minecraft-villager-trading#Permit"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+        <rdfs:comment>R13, R15</rdfs:comment>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://example.org/minecraft-villager-trading#itemQuantity -->
+
+    <owl:DatatypeProperty rdf:about="https://example.org/minecraft-villager-trading#itemQuantity">
+        <rdfs:domain rdf:resource="https://example.org/minecraft-villager-trading#InventoryItem"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+        <rdfs:comment>R16</rdfs:comment>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://example.org/minecraft-villager-trading#registryIsComplete -->
+
+    <owl:DatatypeProperty rdf:about="https://example.org/minecraft-villager-trading#registryIsComplete">
+        <rdfs:domain rdf:resource="https://example.org/minecraft-villager-trading#PermitRegistry"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+        <rdfs:comment>R15</rdfs:comment>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://example.org/minecraft-villager-trading#tradingLevel -->
+
+    <owl:DatatypeProperty rdf:about="https://example.org/minecraft-villager-trading#tradingLevel">
+        <rdfs:domain rdf:resource="https://example.org/minecraft-villager-trading#Villager"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+        <rdfs:comment>R7</rdfs:comment>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://example.org/minecraft-villager-trading#transactionCost -->
+
+    <owl:DatatypeProperty rdf:about="https://example.org/minecraft-villager-trading#transactionCost">
+        <rdfs:domain rdf:resource="https://example.org/minecraft-villager-trading#Transaction"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+        <rdfs:comment>R16</rdfs:comment>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://example.org/minecraft-villager-trading#transactionDate -->
+
+    <owl:DatatypeProperty rdf:about="https://example.org/minecraft-villager-trading#transactionDate">
+        <rdfs:domain rdf:resource="https://example.org/minecraft-villager-trading#Transaction"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+        <rdfs:comment>R17</rdfs:comment>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://example.org/minecraft-villager-trading#transactionIsValid -->
+
+    <owl:DatatypeProperty rdf:about="https://example.org/minecraft-villager-trading#transactionIsValid">
+        <rdfs:domain rdf:resource="https://example.org/minecraft-villager-trading#Transaction"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+        <rdfs:comment>R17</rdfs:comment>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://example.org/minecraft-villager-trading#transactionQuantity -->
+
+    <owl:DatatypeProperty rdf:about="https://example.org/minecraft-villager-trading#transactionQuantity">
+        <rdfs:domain rdf:resource="https://example.org/minecraft-villager-trading#Transaction"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+        <rdfs:comment>R16</rdfs:comment>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://example.org/minecraft-villager-trading#unitCost -->
+
+    <owl:DatatypeProperty rdf:about="https://example.org/minecraft-villager-trading#unitCost">
+        <rdfs:domain rdf:resource="https://example.org/minecraft-villager-trading#Item"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+        <rdfs:comment>R16</rdfs:comment>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://example.org/minecraft-villager-trading#validTransactionCount -->
+
+    <owl:DatatypeProperty rdf:about="https://example.org/minecraft-villager-trading#validTransactionCount">
+        <rdfs:domain rdf:resource="https://example.org/minecraft-villager-trading#Player"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+        <rdfs:comment>R17</rdfs:comment>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://example.org/minecraft-villager-trading#weekIdentifier -->
+
+    <owl:DatatypeProperty rdf:about="https://example.org/minecraft-villager-trading#weekIdentifier">
+        <rdfs:domain rdf:resource="https://example.org/minecraft-villager-trading#WeeklyPeriod"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment>R17</rdfs:comment>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Classes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- https://example.org/minecraft-villager-trading#BonusEligiblePlayer -->
+
+    <owl:Class rdf:about="https://example.org/minecraft-villager-trading#BonusEligiblePlayer">
+        <rdfs:subClassOf rdf:resource="https://example.org/minecraft-villager-trading#Player"/>
+        <rdfs:comment>R17</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- https://example.org/minecraft-villager-trading#Book -->
+
+    <owl:Class rdf:about="https://example.org/minecraft-villager-trading#Book">
+        <rdfs:subClassOf rdf:resource="https://example.org/minecraft-villager-trading#Item"/>
+        <rdfs:comment>R16</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- https://example.org/minecraft-villager-trading#BookTradeOffer -->
+
+    <owl:Class rdf:about="https://example.org/minecraft-villager-trading#BookTradeOffer"/>
+    
+
+
+    <!-- https://example.org/minecraft-villager-trading#BookTrader -->
+
+    <owl:Class rdf:about="https://example.org/minecraft-villager-trading#BookTrader">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://example.org/minecraft-villager-trading#Villager"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="https://example.org/minecraft-villager-trading#offersTrade"/>
+                        <owl:someValuesFrom rdf:resource="https://example.org/minecraft-villager-trading#BookTradeOffer"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="https://example.org/minecraft-villager-trading#Trader"/>
+        <rdfs:comment>R11</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- https://example.org/minecraft-villager-trading#CommunityMarket -->
+
+    <owl:Class rdf:about="https://example.org/minecraft-villager-trading#CommunityMarket">
+        <rdfs:subClassOf rdf:resource="https://example.org/minecraft-villager-trading#Market"/>
+        <rdfs:comment>R13-R15</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- https://example.org/minecraft-villager-trading#CommunityTransaction -->
+
+    <owl:Class rdf:about="https://example.org/minecraft-villager-trading#CommunityTransaction">
+        <rdfs:subClassOf rdf:resource="https://example.org/minecraft-villager-trading#Transaction"/>
+        <rdfs:comment>R15, R16, R17</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- https://example.org/minecraft-villager-trading#CompletePermitRegistry -->
+
+    <owl:Class rdf:about="https://example.org/minecraft-villager-trading#CompletePermitRegistry">
+        <rdfs:subClassOf rdf:resource="https://example.org/minecraft-villager-trading#PermitRegistry"/>
+        <rdfs:comment>R15</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- https://example.org/minecraft-villager-trading#Currency -->
+
+    <owl:Class rdf:about="https://example.org/minecraft-villager-trading#Currency"/>
+    
+
+
+    <!-- https://example.org/minecraft-villager-trading#EliteBookTrader -->
+
+    <owl:Class rdf:about="https://example.org/minecraft-villager-trading#EliteBookTrader">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://example.org/minecraft-villager-trading#BookTrader"/>
+                    <rdf:Description rdf:about="https://example.org/minecraft-villager-trading#ExperiencedTrader"/>
+                    <rdf:Description rdf:about="https://example.org/minecraft-villager-trading#LibrarianWorker"/>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="https://example.org/minecraft-villager-trading#LibrarianWorker"/>
+        <rdfs:comment>R12</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- https://example.org/minecraft-villager-trading#Emerald -->
+
+    <owl:Class rdf:about="https://example.org/minecraft-villager-trading#Emerald">
+        <rdfs:subClassOf rdf:resource="https://example.org/minecraft-villager-trading#Currency"/>
+        <rdfs:comment>R16</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- https://example.org/minecraft-villager-trading#ExperiencedTrader -->
+
+    <owl:Class rdf:about="https://example.org/minecraft-villager-trading#ExperiencedTrader">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://example.org/minecraft-villager-trading#Villager"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="https://example.org/minecraft-villager-trading#tradingLevel"/>
+                        <owl:someValuesFrom>
+                            <rdfs:Datatype>
+                                <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+                                <owl:withRestrictions rdf:parseType="Collection">
+                                    <rdf:Description>
+                                        <xsd:minInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</xsd:minInclusive>
+                                    </rdf:Description>
+                                </owl:withRestrictions>
+                            </rdfs:Datatype>
+                        </owl:someValuesFrom>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="https://example.org/minecraft-villager-trading#Trader"/>
+        <rdfs:comment>R7</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- https://example.org/minecraft-villager-trading#FarmerProfession -->
+
+    <owl:Class rdf:about="https://example.org/minecraft-villager-trading#FarmerProfession">
+        <rdfs:subClassOf rdf:resource="https://example.org/minecraft-villager-trading#Profession"/>
+        <rdfs:comment>R3</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- https://example.org/minecraft-villager-trading#FarmerWorker -->
+
+    <owl:Class rdf:about="https://example.org/minecraft-villager-trading#FarmerWorker">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://example.org/minecraft-villager-trading#Villager"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="https://example.org/minecraft-villager-trading#hasProfession"/>
+                        <owl:someValuesFrom rdf:resource="https://example.org/minecraft-villager-trading#FarmerProfession"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="https://example.org/minecraft-villager-trading#Trader"/>
+        <owl:disjointWith rdf:resource="https://example.org/minecraft-villager-trading#LibrarianWorker"/>
+        <rdfs:comment>R10</rdfs:comment>
+        <rdfs:comment>R6</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- https://example.org/minecraft-villager-trading#Inventory -->
+
+    <owl:Class rdf:about="https://example.org/minecraft-villager-trading#Inventory"/>
+    
+
+
+    <!-- https://example.org/minecraft-villager-trading#InventoryItem -->
+
+    <owl:Class rdf:about="https://example.org/minecraft-villager-trading#InventoryItem"/>
+    
+
+
+    <!-- https://example.org/minecraft-villager-trading#Item -->
+
+    <owl:Class rdf:about="https://example.org/minecraft-villager-trading#Item"/>
+    
+
+
+    <!-- https://example.org/minecraft-villager-trading#JobSiteBlock -->
+
+    <owl:Class rdf:about="https://example.org/minecraft-villager-trading#JobSiteBlock"/>
+    
+
+
+    <!-- https://example.org/minecraft-villager-trading#Lectern -->
+
+    <owl:Class rdf:about="https://example.org/minecraft-villager-trading#Lectern">
+        <rdfs:subClassOf rdf:resource="https://example.org/minecraft-villager-trading#JobSiteBlock"/>
+        <rdfs:comment>R4</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- https://example.org/minecraft-villager-trading#LibrarianProfession -->
+
+    <owl:Class rdf:about="https://example.org/minecraft-villager-trading#LibrarianProfession">
+        <rdfs:subClassOf rdf:resource="https://example.org/minecraft-villager-trading#Profession"/>
+        <rdfs:comment>R2</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- https://example.org/minecraft-villager-trading#LibrarianWorker -->
+
+    <owl:Class rdf:about="https://example.org/minecraft-villager-trading#LibrarianWorker">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://example.org/minecraft-villager-trading#Villager"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="https://example.org/minecraft-villager-trading#hasProfession"/>
+                        <owl:someValuesFrom rdf:resource="https://example.org/minecraft-villager-trading#LibrarianProfession"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="https://example.org/minecraft-villager-trading#Trader"/>
+        <rdfs:comment>R10</rdfs:comment>
+        <rdfs:comment>R5</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- https://example.org/minecraft-villager-trading#LicensedTrader -->
+
+    <owl:Class rdf:about="https://example.org/minecraft-villager-trading#LicensedTrader">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://example.org/minecraft-villager-trading#Trader"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="https://example.org/minecraft-villager-trading#hasValidPermit"/>
+                        <owl:someValuesFrom rdf:resource="https://example.org/minecraft-villager-trading#ValidPermit"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="https://example.org/minecraft-villager-trading#Trader"/>
+        <owl:disjointWith rdf:resource="https://example.org/minecraft-villager-trading#SuspendedTrader"/>
+        <rdfs:comment>R13</rdfs:comment>
+        <rdfs:comment>R14</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- https://example.org/minecraft-villager-trading#LivingEntity -->
+
+    <owl:Class rdf:about="https://example.org/minecraft-villager-trading#LivingEntity"/>
+    
+
+
+    <!-- https://example.org/minecraft-villager-trading#Market -->
+
+    <owl:Class rdf:about="https://example.org/minecraft-villager-trading#Market"/>
+    
+
+
+    <!-- https://example.org/minecraft-villager-trading#MultiOfferTrader -->
+
+    <owl:Class rdf:about="https://example.org/minecraft-villager-trading#MultiOfferTrader">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://example.org/minecraft-villager-trading#Villager"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="https://example.org/minecraft-villager-trading#offersTrade"/>
+                        <owl:minQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">2</owl:minQualifiedCardinality>
+                        <owl:onClass rdf:resource="https://example.org/minecraft-villager-trading#TradeOffer"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="https://example.org/minecraft-villager-trading#Trader"/>
+        <rdfs:comment>R8</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- https://example.org/minecraft-villager-trading#Permit -->
+
+    <owl:Class rdf:about="https://example.org/minecraft-villager-trading#Permit"/>
+    
+
+
+    <!-- https://example.org/minecraft-villager-trading#PermitRegistry -->
+
+    <owl:Class rdf:about="https://example.org/minecraft-villager-trading#PermitRegistry"/>
+    
+
+
+    <!-- https://example.org/minecraft-villager-trading#Player -->
+
+    <owl:Class rdf:about="https://example.org/minecraft-villager-trading#Player"/>
+    
+
+
+    <!-- https://example.org/minecraft-villager-trading#Profession -->
+
+    <owl:Class rdf:about="https://example.org/minecraft-villager-trading#Profession"/>
+    
+
+
+    <!-- https://example.org/minecraft-villager-trading#Snapshot -->
+
+    <owl:Class rdf:about="https://example.org/minecraft-villager-trading#Snapshot"/>
+    
+
+
+    <!-- https://example.org/minecraft-villager-trading#SuspendedTrader -->
+
+    <owl:Class rdf:about="https://example.org/minecraft-villager-trading#SuspendedTrader">
+        <rdfs:subClassOf rdf:resource="https://example.org/minecraft-villager-trading#Trader"/>
+        <rdfs:comment>R14</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- https://example.org/minecraft-villager-trading#TradeOffer -->
+
+    <owl:Class rdf:about="https://example.org/minecraft-villager-trading#TradeOffer"/>
+    
+
+
+    <!-- https://example.org/minecraft-villager-trading#TradeSession -->
+
+    <owl:Class rdf:about="https://example.org/minecraft-villager-trading#TradeSession"/>
+    
+
+
+    <!-- https://example.org/minecraft-villager-trading#Trader -->
+
+    <owl:Class rdf:about="https://example.org/minecraft-villager-trading#Trader"/>
+    
+
+
+    <!-- https://example.org/minecraft-villager-trading#TradingLevel -->
+
+    <owl:Class rdf:about="https://example.org/minecraft-villager-trading#TradingLevel"/>
+    
+
+
+    <!-- https://example.org/minecraft-villager-trading#Transaction -->
+
+    <owl:Class rdf:about="https://example.org/minecraft-villager-trading#Transaction"/>
+    
+
+
+    <!-- https://example.org/minecraft-villager-trading#ValidPermit -->
+
+    <owl:Class rdf:about="https://example.org/minecraft-villager-trading#ValidPermit">
+        <rdfs:subClassOf rdf:resource="https://example.org/minecraft-villager-trading#Permit"/>
+        <rdfs:comment>R13</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- https://example.org/minecraft-villager-trading#ValidTransaction -->
+
+    <owl:Class rdf:about="https://example.org/minecraft-villager-trading#ValidTransaction">
+        <rdfs:subClassOf rdf:resource="https://example.org/minecraft-villager-trading#Transaction"/>
+        <rdfs:comment>R17</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- https://example.org/minecraft-villager-trading#Villager -->
+
+    <owl:Class rdf:about="https://example.org/minecraft-villager-trading#Villager">
+        <rdfs:subClassOf rdf:resource="https://example.org/minecraft-villager-trading#LivingEntity"/>
+        <rdfs:comment>R1</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- https://example.org/minecraft-villager-trading#WeeklyBonus -->
+
+    <owl:Class rdf:about="https://example.org/minecraft-villager-trading#WeeklyBonus"/>
+    
+
+
+    <!-- https://example.org/minecraft-villager-trading#WeeklyPeriod -->
+
+    <owl:Class rdf:about="https://example.org/minecraft-villager-trading#WeeklyPeriod"/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Individuals
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- https://example.org/minecraft-villager-trading#bonus_weekly_1 -->
+
+    <owl:NamedIndividual rdf:about="https://example.org/minecraft-villager-trading#bonus_weekly_1">
+        <rdf:type rdf:resource="https://example.org/minecraft-villager-trading#WeeklyBonus"/>
+        <bonusThreshold rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5</bonusThreshold>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://example.org/minecraft-villager-trading#book_item -->
+
+    <owl:NamedIndividual rdf:about="https://example.org/minecraft-villager-trading#book_item">
+        <rdf:type rdf:resource="https://example.org/minecraft-villager-trading#Book"/>
+        <unitCost rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">2.0</unitCost>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://example.org/minecraft-villager-trading#book_offer_1 -->
+
+    <owl:NamedIndividual rdf:about="https://example.org/minecraft-villager-trading#book_offer_1">
+        <rdf:type rdf:resource="https://example.org/minecraft-villager-trading#BookTradeOffer"/>
+        <owl:differentFrom rdf:resource="https://example.org/minecraft-villager-trading#book_offer_2"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://example.org/minecraft-villager-trading#book_offer_2 -->
+
+    <owl:NamedIndividual rdf:about="https://example.org/minecraft-villager-trading#book_offer_2">
+        <rdf:type rdf:resource="https://example.org/minecraft-villager-trading#TradeOffer"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://example.org/minecraft-villager-trading#community_market_1 -->
+
+    <owl:NamedIndividual rdf:about="https://example.org/minecraft-villager-trading#community_market_1">
+        <rdf:type rdf:resource="https://example.org/minecraft-villager-trading#CommunityMarket"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://example.org/minecraft-villager-trading#emerald_item -->
+
+    <owl:NamedIndividual rdf:about="https://example.org/minecraft-villager-trading#emerald_item">
+        <rdf:type rdf:resource="https://example.org/minecraft-villager-trading#Emerald"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://example.org/minecraft-villager-trading#farmer_profession_1 -->
+
+    <owl:NamedIndividual rdf:about="https://example.org/minecraft-villager-trading#farmer_profession_1">
+        <rdf:type rdf:resource="https://example.org/minecraft-villager-trading#FarmerProfession"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://example.org/minecraft-villager-trading#inventory_fajar -->
+
+    <owl:NamedIndividual rdf:about="https://example.org/minecraft-villager-trading#inventory_fajar">
+        <rdf:type rdf:resource="https://example.org/minecraft-villager-trading#Inventory"/>
+        <containsItem rdf:resource="https://example.org/minecraft-villager-trading#inventory_item_fajar_book"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://example.org/minecraft-villager-trading#inventory_item_fajar_book -->
+
+    <owl:NamedIndividual rdf:about="https://example.org/minecraft-villager-trading#inventory_item_fajar_book">
+        <rdf:type rdf:resource="https://example.org/minecraft-villager-trading#InventoryItem"/>
+        <representsItem rdf:resource="https://example.org/minecraft-villager-trading#emerald_item"/>
+        <itemQuantity rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5</itemQuantity>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://example.org/minecraft-villager-trading#librarian_profession_1 -->
+
+    <owl:NamedIndividual rdf:about="https://example.org/minecraft-villager-trading#librarian_profession_1">
+        <rdf:type rdf:resource="https://example.org/minecraft-villager-trading#LibrarianProfession"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://example.org/minecraft-villager-trading#permit_registry_complete -->
+
+    <owl:NamedIndividual rdf:about="https://example.org/minecraft-villager-trading#permit_registry_complete">
+        <rdf:type rdf:resource="https://example.org/minecraft-villager-trading#CompletePermitRegistry"/>
+        <registryIsComplete rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</registryIsComplete>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://example.org/minecraft-villager-trading#player_eka -->
+
+    <owl:NamedIndividual rdf:about="https://example.org/minecraft-villager-trading#player_eka">
+        <rdf:type rdf:resource="https://example.org/minecraft-villager-trading#Player"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://example.org/minecraft-villager-trading#player_fajar -->
+
+    <owl:NamedIndividual rdf:about="https://example.org/minecraft-villager-trading#player_fajar">
+        <rdf:type rdf:resource="https://example.org/minecraft-villager-trading#Player"/>
+        <hasInventory rdf:resource="https://example.org/minecraft-villager-trading#inventory_fajar"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://example.org/minecraft-villager-trading#player_gita -->
+
+    <owl:NamedIndividual rdf:about="https://example.org/minecraft-villager-trading#player_gita">
+        <rdf:type rdf:resource="https://example.org/minecraft-villager-trading#Player"/>
+        <validTransactionCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5</validTransactionCount>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://example.org/minecraft-villager-trading#villager_andi -->
+
+    <owl:NamedIndividual rdf:about="https://example.org/minecraft-villager-trading#villager_andi">
+        <rdf:type rdf:resource="https://example.org/minecraft-villager-trading#Villager"/>
+        <owl:differentFrom rdf:resource="https://example.org/minecraft-villager-trading#villager_budi"/>
+        <hasProfession rdf:resource="https://example.org/minecraft-villager-trading#librarian_profession_1"/>
+        <offersTrade rdf:resource="https://example.org/minecraft-villager-trading#book_offer_1"/>
+        <offersTrade rdf:resource="https://example.org/minecraft-villager-trading#book_offer_2"/>
+        <tradingLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</tradingLevel>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://example.org/minecraft-villager-trading#villager_budi -->
+
+    <owl:NamedIndividual rdf:about="https://example.org/minecraft-villager-trading#villager_budi">
+        <rdf:type rdf:resource="https://example.org/minecraft-villager-trading#Villager"/>
+        <owl:differentFrom rdf:resource="https://example.org/minecraft-villager-trading#villager_citra"/>
+        <hasProfession rdf:resource="https://example.org/minecraft-villager-trading#farmer_profession_1"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://example.org/minecraft-villager-trading#villager_citra -->
+
+    <owl:NamedIndividual rdf:about="https://example.org/minecraft-villager-trading#villager_citra">
+        <rdf:type rdf:resource="https://example.org/minecraft-villager-trading#Villager"/>
+        <owl:differentFrom rdf:resource="https://example.org/minecraft-villager-trading#villager_deni"/>
+        <tradingLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</tradingLevel>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://example.org/minecraft-villager-trading#villager_deni -->
+
+    <owl:NamedIndividual rdf:about="https://example.org/minecraft-villager-trading#villager_deni">
+        <rdf:type rdf:resource="https://example.org/minecraft-villager-trading#SuspendedTrader"/>
+        <rdf:type rdf:resource="https://example.org/minecraft-villager-trading#Villager"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://example.org/minecraft-villager-trading#week_2026_43 -->
+
+    <owl:NamedIndividual rdf:about="https://example.org/minecraft-villager-trading#week_2026_43">
+        <rdf:type rdf:resource="https://example.org/minecraft-villager-trading#WeeklyPeriod"/>
+        <weekIdentifier>2026-W43</weekIdentifier>
+    </owl:NamedIndividual>
+</rdf:RDF>
+
+
+
+<!-- Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi -->
+
