@@ -2,17 +2,121 @@
   {
     "id": "Q01",
     "jenis": "cq",
-    "pertanyaan": "Telur dadar dengan skor langkah 98, 30, dan 100 mendapat medali apa?",
-    "jawaban_benar": "Perunggu",
-    "aturan_terkait": ["R7", "R9"],
-    "sumber_terkait": ["S1", "S3"]
+    "pertanyaan": "Apakah villager_andi tergolong LibrarianWorker atau pekerja pustakawan?",
+    "jawaban_benar": "Ya, karena villager_andi memiliki profesi librarian_profession_1 yang bertipe LibrarianProfession.",
+    "aturan_terkait": ["R2", "R5"],
+    "sumber_terkait": ["S5", "S6"]
   },
   {
     "id": "Q02",
-    "jenis": "tak_terjawab",
-    "pertanyaan": "Berapa harga bahan untuk membuat omurice?",
-    "jawaban_benar": "abstain",
-    "aturan_terkait": [],
-    "sumber_terkait": []
+    "jenis": "cq",
+    "pertanyaan": "Apakah villager_budi tergolong FarmerWorker atau pekerja petani?",
+    "jawaban_benar": "Ya, karena villager_budi memiliki profesi farmer_profession_1 yang bertipe FarmerProfession.",
+    "aturan_terkait": ["R3", "R6"],
+    "sumber_terkait": ["S5", "S6"]
+  },
+  {
+    "id": "Q03",
+    "jenis": "cq",
+    "pertanyaan": "Siapa saja villager yang termasuk ExperiencedTrader?",
+    "jawaban_benar": "villager_andi (level 4) dan villager_citra (level 5).",
+    "aturan_terkait": ["R7"],
+    "sumber_terkait": ["S5", "S6"]
+  },
+  {
+    "id": "Q04",
+    "jenis": "cq",
+    "pertanyaan": "Apakah villager_andi termasuk MultiOfferTrader?",
+    "jawaban_benar": "Ya, karena villager_andi menawarkan dua penawaran berbeda, yaitu book_offer_1 dan book_offer_2.",
+    "aturan_terkait": ["R8"],
+    "sumber_terkait": ["S5", "S6"]
+  },
+  {
+    "id": "Q05",
+    "jenis": "cq",
+    "pertanyaan": "Apakah book_offer_1 ditawarkan oleh villager_andi?",
+    "jawaban_benar": "Ya, karena villager_andi menawarkan book_offer_1 dan offeredBy adalah kebalikan dari offersTrade.",
+    "aturan_terkait": ["R9"],
+    "sumber_terkait": ["S5", "S6"]
+  },
+  {
+    "id": "Q06",
+    "jenis": "cq",
+    "pertanyaan": "Apakah villager_budi termasuk LibrarianWorker?",
+    "jawaban_benar": "Tidak, villager_budi berprofesi petani (FarmerWorker) dan LibrarianWorker disjoint dengan FarmerWorker.",
+    "aturan_terkait": ["R5", "R6", "R10"],
+    "sumber_terkait": ["S5", "S6"]
+  },
+  {
+    "id": "Q07",
+    "jenis": "cq",
+    "pertanyaan": "Apakah villager_andi termasuk EliteBookTrader?",
+    "jawaban_benar": "Ya, karena villager_andi adalah LibrarianWorker, BookTrader, dan ExperiencedTrader sekaligus.",
+    "aturan_terkait": ["R5", "R7", "R11", "R12"],
+    "sumber_terkait": ["S4", "S5", "S6"]
+  },
+  {
+    "id": "Q08",
+    "jenis": "cq",
+    "pertanyaan": "Apakah villager_deni termasuk LicensedTrader?",
+    "jawaban_benar": "Tidak, villager_deni sedang ditangguhkan (SuspendedTrader) sehingga tidak bisa menjadi LicensedTrader.",
+    "aturan_terkait": ["R13", "R14"],
+    "sumber_terkait": ["S4", "S5", "S6"]
+  },
+  {
+    "id": "Q09",
+    "jenis": "cq",
+    "pertanyaan": "Apakah player_eka boleh bertransaksi jika izinnya tidak tercantum dalam daftar izin yang lengkap?",
+    "jawaban_benar": "Tidak, transaksi player_eka ditolak karena izinnya tidak tercatat di daftar izin yang lengkap.",
+    "aturan_terkait": ["R15"],
+    "sumber_terkait": ["S4", "S5", "S6"]
+  },
+  {
+    "id": "Q10",
+    "jenis": "cq",
+    "pertanyaan": "Apakah player_fajar dapat membeli 3 buku seharga 2 emerald per buku dengan saldo 5 emerald?",
+    "jawaban_benar": "Tidak, total biayanya 6 emerald sedangkan saldonya hanya 5 emerald.",
+    "aturan_terkait": ["R16"],
+    "sumber_terkait": ["S4", "S5", "S6"]
+  },
+  {
+    "id": "Q11",
+    "jenis": "cq",
+    "pertanyaan": "Apakah player_gita mendapat bonus mingguan jika memiliki 5 transaksi valid dalam minggu yang sama?",
+    "jawaban_benar": "Ya, karena 5 transaksi valid dalam satu minggu sudah memenuhi batas minimal lima transaksi.",
+    "aturan_terkait": ["R17"],
+    "sumber_terkait": ["S4", "S5", "S6"]
+  },
+  {
+    "id": "Q12",
+    "jenis": "parafrase",
+    "pertanyaan": "Bisakah Andi dikategorikan sebagai pekerja librarian?",
+    "jawaban_benar": "Ya, Andi memiliki profesi LibrarianProfession sehingga termasuk LibrarianWorker.",
+    "aturan_terkait": ["R2", "R5"],
+    "sumber_terkait": ["S5", "S6"]
+  },
+  {
+    "id": "Q13",
+    "jenis": "parafrase",
+    "pertanyaan": "Deni sedang kena penangguhan. Apakah dia tetap bisa dianggap pedagang berlisensi?",
+    "jawaban_benar": "Tidak, trader yang ditangguhkan tidak boleh sekaligus menjadi LicensedTrader.",
+    "aturan_terkait": ["R13", "R14"],
+    "sumber_terkait": ["S4", "S5", "S6"]
+  },
+  {
+    "id": "Q14",
+    "jenis": "parafrase",
+    "pertanyaan": "Fajar cuma punya 5 emerald. Cukupkah untuk membeli 3 buku kalau satu buku harganya 2 emerald?",
+    "jawaban_benar": "Tidak cukup, Fajar butuh 6 emerald.",
+    "aturan_terkait": ["R16"],
+    "sumber_terkait": ["S4", "S5", "S6"]
+  },
+  {
+    "id": "Q15",
+    "jenis": "parafrase",
+    "pertanyaan": "Apakah Andi memenuhi syarat sebagai trader buku elit?",
+    "jawaban_benar": "Ya, Andi adalah pustakawan, menawarkan buku, dan levelnya 4 sehingga termasuk EliteBookTrader.",
+    "aturan_terkait": ["R5", "R7", "R11", "R12"],
+    "sumber_terkait": ["S4", "S5", "S6"]
   }
 ]
