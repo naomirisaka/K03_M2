@@ -18,12 +18,12 @@ ollama serve
 Biarkan, lalu buka terminal baru dan jalankan
 ```bash
 ollama pull qwen3:4b
-ollama pull nomic-embed-text
+ollama pull bge-m3
 ```
 
 `qwen3:4b` membutuhkan RAM sekitar 4 sampai 6 GB. Model lain boleh dipakai selama masih keluarga Qwen dengan ukuran maksimal 8B parameter, misalnya `qwen3:8b`. Ganti `MODEL_LLM` di `src/config.py` jika memakai model lain.
 
-`nomic-embed-text` hanya contoh model embedding. Model embedding dan metode retrieval bebas dipilih.
+`bge-m3` dipakai sebagai model embedding karena mendukung banyak bahasa, sedangkan pertanyaan berbahasa Indonesia dan sebagian besar sumber berbahasa Inggris. Embedding chunk disimpan di folder `indeks/` saat pertama kali dijalankan.
 
 ### 3. Siapkan repositori kelompok
 
@@ -129,5 +129,5 @@ Isi bagian ini setelah melakukan clone.
 | Nomor kelompok | |
 | Anggota | |
 | Model Qwen | |
-| Model embedding | |
+| Model embedding | bge-m3 |
 | Tautan video | |
