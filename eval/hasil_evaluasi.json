@@ -1,0 +1,1399 @@
+[
+  {
+    "id": "Q01",
+    "jenis": "cq",
+    "pertanyaan": "Apakah villager_andi tergolong LibrarianWorker atau pekerja pustakawan?",
+    "jawaban_benar": "Ya, karena villager_andi memiliki profesi librarian_profession_1 yang bertipe LibrarianProfession.",
+    "aturan_terkait": [
+      "R2",
+      "R5"
+    ],
+    "sumber_terkait": [
+      "S5",
+      "S6"
+    ],
+    "prolog": {
+      "kueri": "classify(villager_andi,librarian_worker)",
+      "jawaban": true
+    },
+    "benar_prolog": null,
+    "rag": {
+      "pertanyaan": "Apakah villager_andi tergolong LibrarianWorker atau pekerja pustakawan?",
+      "jawaban": "Ya, villager_andi tergolong LibrarianWorker karena memiliki profesi LibrarianProfession.",
+      "abstain": false,
+      "sitasi": [
+        "S6_c02",
+        "S5_c05"
+      ],
+      "langkah_penalaran": [
+        {
+          "klaim": "villager_andi memiliki profesi LibrarianProfession.",
+          "sitasi": [
+            "S6_c02"
+          ],
+          "aturan": null
+        },
+        {
+          "klaim": "Berdasarkan R5, villager yang memiliki profesi LibrarianProfession diklasifikasikan sebagai LibrarianWorker.",
+          "sitasi": [
+            "S5_c05"
+          ],
+          "aturan": "R5"
+        }
+      ],
+      "chunk_terambil": [
+        "S6_c02",
+        "S5_c05",
+        "S5_c10",
+        "S4_c02",
+        "S5_c06",
+        "S5_c12",
+        "S5_c02",
+        "S5_c01"
+      ]
+    },
+    "benar_rag": null,
+    "tanpa_retrieval": "Villager_andi tidak tergolong LibrarianWorker atau pekerja pustakawan. LibrarianWorker adalah suatu kategori pekerja yang terkait dengan perpustakaan, sedangkan Villager_andi adalah nama pengguna yang tidak memiliki kaitan langsung dengan kategori pekerja pustakawan.",
+    "benar_tanpa_retrieval": null,
+    "peringatan_rag": [],
+    "kategori_kesalahan": null,
+    "catatan": null,
+    "verifikasi": {
+      "status": "konsisten",
+      "klaim_rag": true
+    },
+    "faithfulness": {
+      "kecualikan": [
+        "S6_c02",
+        "S5_c05"
+      ],
+      "rag": {
+        "pertanyaan": "Apakah villager_andi tergolong LibrarianWorker atau pekerja pustakawan?",
+        "jawaban": "Ya, villager_andi tergolong LibrarianWorker karena memiliki profesi LibrarianProfession.",
+        "abstain": false,
+        "sitasi": [
+          "S5_c01",
+          "S5_c04",
+          "S5_c06"
+        ],
+        "langkah_penalaran": [
+          {
+            "klaim": "Villager_andi adalah entitas hidup dalam lingkup ontologi.",
+            "sitasi": [
+              "S5_c01"
+            ],
+            "aturan": "R1"
+          },
+          {
+            "klaim": "Villager_andi memiliki profesi LibrarianProfession.",
+            "sitasi": [],
+            "aturan": null
+          },
+          {
+            "klaim": "Lectern adalah tipe JobSiteBlock untuk profesi Librarian.",
+            "sitasi": [
+              "S5_c04"
+            ],
+            "aturan": "R4"
+          },
+          {
+            "klaim": "Villager_andi yang memiliki profesi LibrarianProfession diklasifikasikan sebagai LibrarianWorker.",
+            "sitasi": [
+              "S5_c06"
+            ],
+            "aturan": "R6"
+          }
+        ],
+        "chunk_terambil": [
+          "S5_c10",
+          "S4_c02",
+          "S5_c06",
+          "S5_c12",
+          "S5_c02",
+          "S5_c01",
+          "S5_c04",
+          "S5_c11"
+        ]
+      },
+      "peringatan_rag": [],
+      "putusan": null,
+      "catatan": null
+    }
+  },
+  {
+    "id": "Q02",
+    "jenis": "cq",
+    "pertanyaan": "Apakah villager_budi tergolong FarmerWorker atau pekerja petani?",
+    "jawaban_benar": "Ya, karena villager_budi memiliki profesi farmer_profession_1 yang bertipe FarmerProfession.",
+    "aturan_terkait": [
+      "R3",
+      "R6"
+    ],
+    "sumber_terkait": [
+      "S5",
+      "S6"
+    ],
+    "prolog": {
+      "kueri": "classify(villager_budi,farmer_worker)",
+      "jawaban": true
+    },
+    "benar_prolog": null,
+    "rag": {
+      "pertanyaan": "Apakah villager_budi tergolong FarmerWorker atau pekerja petani?",
+      "jawaban": "Ya, villager_budi tergolong FarmerWorker karena memiliki profesi FarmerProfession.",
+      "abstain": false,
+      "sitasi": [
+        "S6_c03",
+        "S5_c06"
+      ],
+      "langkah_penalaran": [
+        {
+          "klaim": "villager_budi memiliki profesi FarmerProfession.",
+          "sitasi": [
+            "S6_c03"
+          ],
+          "aturan": null
+        },
+        {
+          "klaim": "Berdasarkan R6, villager yang memiliki profesi FarmerProfession diklasifikasikan sebagai FarmerWorker.",
+          "sitasi": [
+            "S5_c06"
+          ],
+          "aturan": "R6"
+        }
+      ],
+      "chunk_terambil": [
+        "S6_c03",
+        "S5_c06",
+        "S5_c10",
+        "S5_c05",
+        "S5_c03",
+        "S5_c01",
+        "S6_c02",
+        "S5_c04"
+      ]
+    },
+    "benar_rag": null,
+    "tanpa_retrieval": "Villager Budi adalah seorang pekerja petani yang tergolong dalam kategori FarmerWorker. Dalam konteks game Minecraft, villager_budi merujuk pada warga desa yang memiliki keterampilan sebagai petani, sehingga dikelompokkan ke dalam FarmerWorker.",
+    "benar_tanpa_retrieval": null,
+    "peringatan_rag": [],
+    "kategori_kesalahan": null,
+    "catatan": null,
+    "verifikasi": {
+      "status": "konsisten",
+      "klaim_rag": true
+    },
+    "faithfulness": {
+      "kecualikan": [
+        "S6_c03",
+        "S5_c06"
+      ],
+      "rag": {
+        "pertanyaan": "Apakah villager_budi tergolong FarmerWorker atau pekerja petani?",
+        "jawaban": "Ya, villager_budi tergolong FarmerWorker karena memiliki profesi FarmerProfession.",
+        "abstain": false,
+        "sitasi": [
+          "S5_c03",
+          "S5_c05"
+        ],
+        "langkah_penalaran": [
+          {
+            "klaim": "villager_budi memiliki profesi FarmerProfession.",
+            "sitasi": [
+              "S5_c03"
+            ],
+            "aturan": "R3"
+          },
+          {
+            "klaim": "villager_budi diklasifikasikan sebagai FarmerWorker.",
+            "sitasi": [
+              "S5_c05"
+            ],
+            "aturan": "R5"
+          }
+        ],
+        "chunk_terambil": [
+          "S5_c10",
+          "S5_c05",
+          "S5_c03",
+          "S5_c01",
+          "S6_c02",
+          "S5_c04",
+          "S4_c02",
+          "S5_c08"
+        ]
+      },
+      "peringatan_rag": [],
+      "putusan": null,
+      "catatan": null
+    }
+  },
+  {
+    "id": "Q03",
+    "jenis": "cq",
+    "pertanyaan": "Siapa saja villager yang termasuk ExperiencedTrader?",
+    "jawaban_benar": "villager_andi (level 4) dan villager_citra (level 5).",
+    "aturan_terkait": [
+      "R7"
+    ],
+    "sumber_terkait": [
+      "S5",
+      "S6"
+    ],
+    "prolog": {
+      "kueri": "classify(I,experienced_trader)",
+      "jawaban": [
+        "villager_andi",
+        "villager_citra"
+      ]
+    },
+    "benar_prolog": null,
+    "rag": {
+      "pertanyaan": "Siapa saja villager yang termasuk ExperiencedTrader?",
+      "jawaban": "Villager_andi dan villager_citra",
+      "abstain": false,
+      "sitasi": [
+        "S5_c07",
+        "S6_c02",
+        "S6_c04"
+      ],
+      "langkah_penalaran": [
+        {
+          "klaim": "Villager dengan level perdagangan bernilai 4 atau lebih diklasifikasikan sebagai ExperiencedTrader.",
+          "sitasi": [
+            "S5_c07"
+          ],
+          "aturan": "R7"
+        },
+        {
+          "klaim": "Villager_andi memiliki level perdagangan 4, sehingga termasuk ExperiencedTrader.",
+          "sitasi": [
+            "S6_c02"
+          ],
+          "aturan": null
+        },
+        {
+          "klaim": "Villager_citra memiliki level perdagangan 5, sehingga termasuk ExperiencedTrader.",
+          "sitasi": [
+            "S6_c04"
+          ],
+          "aturan": null
+        }
+      ],
+      "chunk_terambil": [
+        "S5_c07",
+        "S4_c02",
+        "S6_c02",
+        "S5_c01",
+        "S5_c12",
+        "S6_c03",
+        "S6_c04",
+        "S5_c11"
+      ]
+    },
+    "benar_rag": null,
+    "tanpa_retrieval": "Villager yang termasuk ExperiencedTrader adalah: \n- Farmer\n- Farmer (khusus)\n- Farmer (khusus 2)\n- Farmer (khusus 3)\n- Farmer (khusus 4)\n- Farmer (khusus 5)\n- Farmer (khusus 6)\n- Farmer (khusus 7)\n- Farmer (khusus 8)\n- Farmer (khusus 9)\n- Farmer (khusus 10)\n- Farmer (khusus 11)\n- Farmer (khusus 12)\n- Farmer (khusus 13)\n- Farmer (khusus 14)\n- Farmer (khusus 15)\n- Farmer (khusus 16)\n- Farmer (khusus 17)\n- Farmer (khusus 18)\n- Farmer (khusus 19)\n- Farmer (khusus 20)",
+    "benar_tanpa_retrieval": null,
+    "peringatan_rag": [],
+    "kategori_kesalahan": null,
+    "catatan": null,
+    "verifikasi": {
+      "status": "konsisten",
+      "klaim_rag": [
+        "villager_andi",
+        "villager_citra"
+      ]
+    },
+    "faithfulness": null
+  },
+  {
+    "id": "Q04",
+    "jenis": "cq",
+    "pertanyaan": "Apakah villager_andi termasuk MultiOfferTrader?",
+    "jawaban_benar": "Ya, karena villager_andi menawarkan dua penawaran berbeda, yaitu book_offer_1 dan book_offer_2.",
+    "aturan_terkait": [
+      "R8"
+    ],
+    "sumber_terkait": [
+      "S5",
+      "S6"
+    ],
+    "prolog": {
+      "kueri": "classify(villager_andi,multi_offer_trader)",
+      "jawaban": true
+    },
+    "benar_prolog": null,
+    "rag": {
+      "pertanyaan": "Apakah villager_andi termasuk MultiOfferTrader?",
+      "jawaban": "Ya, villager_andi termasuk MultiOfferTrader karena memiliki dua penawaran berbeda yang berupa BookTradeOffer dan memenuhi kriteria R8.",
+      "abstain": false,
+      "sitasi": [
+        "S6_c02",
+        "S5_c11",
+        "S4_c02",
+        "S5_c08"
+      ],
+      "langkah_penalaran": [
+        {
+          "klaim": "villager_andi memiliki dua penawaran berbeda yang berupa BookTradeOffer.",
+          "sitasi": [
+            "S6_c02"
+          ],
+          "aturan": null
+        },
+        {
+          "klaim": "Berdasarkan R11, villager_andi diklasifikasikan sebagai BookTrader karena menawarkan BookTradeOffer.",
+          "sitasi": [
+            "S5_c11"
+          ],
+          "aturan": "R11"
+        },
+        {
+          "klaim": "Berdasarkan R7, villager_andi diklasifikasikan sebagai ExperiencedTrader karena level perdagangan (tradingLevel) adalah 4.",
+          "sitasi": [
+            "S6_c02"
+          ],
+          "aturan": "R7"
+        },
+        {
+          "klaim": "Berdasarkan HR1, LibrarianWorker yang juga BookTrader dan ExperiencedTrader menjadi EliteBookTrader.",
+          "sitasi": [
+            "S4_c02"
+          ],
+          "aturan": null
+        },
+        {
+          "klaim": "Berdasarkan R8, Villager dengan sedikitnya dua TradeOffer berbeda diklasifikasikan sebagai MultiOfferTrader.",
+          "sitasi": [
+            "S5_c08"
+          ],
+          "aturan": "R8"
+        }
+      ],
+      "chunk_terambil": [
+        "S6_c02",
+        "S5_c08",
+        "S5_c11",
+        "S5_c09",
+        "S5_c07",
+        "S6_c03",
+        "S5_c01",
+        "S4_c02"
+      ]
+    },
+    "benar_rag": null,
+    "tanpa_retrieval": "Tidak",
+    "benar_tanpa_retrieval": null,
+    "peringatan_rag": [],
+    "kategori_kesalahan": null,
+    "catatan": null,
+    "verifikasi": {
+      "status": "konsisten",
+      "klaim_rag": true
+    },
+    "faithfulness": {
+      "kecualikan": [
+        "S6_c02",
+        "S5_c11",
+        "S4_c02",
+        "S5_c08"
+      ],
+      "rag": {
+        "pertanyaan": "Apakah villager_andi termasuk MultiOfferTrader?",
+        "jawaban": "Konteks tidak memuat informasi tentang profesi villager_andi, sehingga tidak dapat menentukan apakah villager_andi termasuk MultiOfferTrader.",
+        "abstain": true,
+        "sitasi": [],
+        "langkah_penalaran": [],
+        "chunk_terambil": [
+          "S5_c09",
+          "S5_c07",
+          "S6_c03",
+          "S5_c01",
+          "S5_c06",
+          "S5_c10",
+          "S4_c03",
+          "S5_c05"
+        ]
+      },
+      "peringatan_rag": [],
+      "putusan": null,
+      "catatan": null
+    }
+  },
+  {
+    "id": "Q05",
+    "jenis": "cq",
+    "pertanyaan": "Apakah book_offer_1 ditawarkan oleh villager_andi?",
+    "jawaban_benar": "Ya, karena villager_andi menawarkan book_offer_1 dan offeredBy adalah kebalikan dari offersTrade.",
+    "aturan_terkait": [
+      "R9"
+    ],
+    "sumber_terkait": [
+      "S5",
+      "S6"
+    ],
+    "prolog": {
+      "kueri": "classify(book_offer_1,offered_by_andi)",
+      "jawaban": true
+    },
+    "benar_prolog": null,
+    "rag": {
+      "pertanyaan": "Apakah book_offer_1 ditawarkan oleh villager_andi?",
+      "jawaban": "Ya, book_offer_1 ditawarkan oleh villager_andi karena villager_andi menawarkan book_offer_1 dan R9 menyatakan bahwa trade yang ditawarkan oleh villager tersebut adalah milik villager yang sama.",
+      "abstain": false,
+      "sitasi": [
+        "S6_c02",
+        "S5_c09"
+      ],
+      "langkah_penalaran": [
+        {
+          "klaim": "villager_andi menawarkan book_offer_1.",
+          "sitasi": [
+            "S6_c02"
+          ],
+          "aturan": null
+        },
+        {
+          "klaim": "R9 menyatakan bahwa jika villager menawarkan trade tertentu, trade tersebut ditawarkan oleh villager yang sama.",
+          "sitasi": [
+            "S5_c09"
+          ],
+          "aturan": "R9"
+        }
+      ],
+      "chunk_terambil": [
+        "S6_c02",
+        "S5_c09",
+        "S5_c11",
+        "S5_c08",
+        "S6_c03",
+        "S5_c05",
+        "S4_c02",
+        "S5_c01"
+      ]
+    },
+    "benar_rag": null,
+    "tanpa_retrieval": "Tidak",
+    "benar_tanpa_retrieval": null,
+    "peringatan_rag": [],
+    "kategori_kesalahan": null,
+    "catatan": null,
+    "verifikasi": {
+      "status": "konsisten",
+      "klaim_rag": true
+    },
+    "faithfulness": {
+      "kecualikan": [
+        "S6_c02",
+        "S5_c09"
+      ],
+      "rag": {
+        "pertanyaan": "Apakah book_offer_1 ditawarkan oleh villager_andi?",
+        "jawaban": "Tidak, villager_andi tidak menawarkan book_offer_1 karena tidak memiliki profesi LibrarianProfession dan tidak memiliki penawaran yang berbeda dengan dua tipe TradeOffer.",
+        "abstain": false,
+        "sitasi": [
+          "S1_c09",
+          "S5_c05",
+          "S6_c03",
+          "S5_c10",
+          "S5_c11",
+          "S5_c08"
+        ],
+        "langkah_penalaran": [
+          {
+            "klaim": "villager_andi adalah seorang Villager.",
+            "sitasi": [
+              "S1_c09"
+            ],
+            "aturan": null
+          },
+          {
+            "klaim": "villager_andi memiliki profesi LibrarianProfession.",
+            "sitasi": [
+              "S1_c09"
+            ],
+            "aturan": null
+          },
+          {
+            "klaim": "Berdasarkan R5, villager_andi diklasifikasikan sebagai LibrarianWorker.",
+            "sitasi": [
+              "S5_c05"
+            ],
+            "aturan": "R5"
+          },
+          {
+            "klaim": "villager_andi juga memiliki profesi FarmerProfession.",
+            "sitasi": [
+              "S6_c03"
+            ],
+            "aturan": null
+          },
+          {
+            "klaim": "Berdasarkan R10, villager_andi tidak dapat menjadi klasifikasi aktif villager yang sama pada satu snapshot.",
+            "sitasi": [
+              "S5_c10"
+            ],
+            "aturan": "R10"
+          },
+          {
+            "klaim": "villager_andi tidak dapat menjadi klasifikasi aktif villager yang sama pada satu snapshot dengan LibrarianWorker dan FarmerWorker.",
+            "sitasi": [
+              "S5_c10"
+            ],
+            "aturan": "R10"
+          },
+          {
+            "klaim": "villager_andi tidak memiliki profesi LibrarianProfession.",
+            "sitasi": [
+              "S5_c10"
+            ],
+            "aturan": "R10"
+          },
+          {
+            "klaim": "villager_andi tidak memiliki profesi FarmerProfession.",
+            "sitasi": [
+              "S5_c10"
+            ],
+            "aturan": "R10"
+          },
+          {
+            "klaim": "villager_andi tidak memiliki penawaran yang berbeda dengan dua tipe TradeOffer.",
+            "sitasi": [
+              "S6_c03"
+            ],
+            "aturan": null
+          },
+          {
+            "klaim": "villager_andi tidak diklasifikasikan sebagai MultiOfferTrader.",
+            "sitasi": [
+              "S5_c08"
+            ],
+            "aturan": "R8"
+          },
+          {
+            "klaim": "villager_andi tidak memiliki profesi BookTrader.",
+            "sitasi": [
+              "S5_c11"
+            ],
+            "aturan": "R11"
+          },
+          {
+            "klaim": "villager_andi tidak menawarkan book_offer_1.",
+            "sitasi": [
+              "S6_c03"
+            ],
+            "aturan": null
+          }
+        ],
+        "chunk_terambil": [
+          "S5_c11",
+          "S5_c08",
+          "S6_c03",
+          "S5_c05",
+          "S4_c02",
+          "S5_c01",
+          "S5_c10",
+          "S1_c09"
+        ]
+      },
+      "peringatan_rag": [],
+      "putusan": null,
+      "catatan": null
+    }
+  },
+  {
+    "id": "Q06",
+    "jenis": "cq",
+    "pertanyaan": "Apakah villager_budi termasuk LibrarianWorker?",
+    "jawaban_benar": "Tidak, villager_budi berprofesi petani (FarmerWorker) dan LibrarianWorker disjoint dengan FarmerWorker.",
+    "aturan_terkait": [
+      "R5",
+      "R6",
+      "R10"
+    ],
+    "sumber_terkait": [
+      "S5",
+      "S6"
+    ],
+    "prolog": {
+      "kueri": "classify(villager_budi,librarian_worker)",
+      "jawaban": false
+    },
+    "benar_prolog": null,
+    "rag": {
+      "pertanyaan": "Apakah villager_budi termasuk LibrarianWorker?",
+      "jawaban": "Tidak, villager_budi tidak termasuk LibrarianWorker karena memiliki profesi FarmerProfession yang diklasifikasikan sebagai FarmerWorker berdasarkan aturan R6.",
+      "abstain": false,
+      "sitasi": [
+        "S6_c03",
+        "S5_c06"
+      ],
+      "langkah_penalaran": [
+        {
+          "klaim": "villager_budi memiliki profesi FarmerProfession.",
+          "sitasi": [
+            "S6_c03"
+          ],
+          "aturan": null
+        },
+        {
+          "klaim": "Berdasarkan R6, villager yang memiliki profesi FarmerProfession diklasifikasikan sebagai FarmerWorker.",
+          "sitasi": [
+            "S5_c06"
+          ],
+          "aturan": "R6"
+        }
+      ],
+      "chunk_terambil": [
+        "S5_c10",
+        "S6_c03",
+        "S5_c05",
+        "S4_c02",
+        "S5_c06",
+        "S5_c12",
+        "S5_c02",
+        "S5_c04"
+      ]
+    },
+    "benar_rag": null,
+    "tanpa_retrieval": "Tidak",
+    "benar_tanpa_retrieval": null,
+    "peringatan_rag": [],
+    "kategori_kesalahan": null,
+    "catatan": null,
+    "verifikasi": {
+      "status": "konsisten",
+      "klaim_rag": false
+    },
+    "faithfulness": null
+  },
+  {
+    "id": "Q07",
+    "jenis": "cq",
+    "pertanyaan": "Apakah villager_andi termasuk EliteBookTrader?",
+    "jawaban_benar": "Ya, karena villager_andi adalah LibrarianWorker, BookTrader, dan ExperiencedTrader sekaligus.",
+    "aturan_terkait": [
+      "R5",
+      "R7",
+      "R11",
+      "R12"
+    ],
+    "sumber_terkait": [
+      "S4",
+      "S5",
+      "S6"
+    ],
+    "prolog": {
+      "kueri": "classify(villager_andi,elite_book_trader)",
+      "jawaban": true
+    },
+    "benar_prolog": null,
+    "rag": {
+      "pertanyaan": "Apakah villager_andi termasuk EliteBookTrader?",
+      "jawaban": "Ya, villager_andi termasuk EliteBookTrader karena ia adalah LibrarianWorker yang juga BookTrader dan ExperiencedTrader.",
+      "abstain": false,
+      "sitasi": [
+        "S6_c02",
+        "S5_c05",
+        "S5_c11",
+        "S5_c07",
+        "S5_c12"
+      ],
+      "langkah_penalaran": [
+        {
+          "klaim": "villager_andi memiliki profesi LibrarianProfession.",
+          "sitasi": [
+            "S6_c02"
+          ],
+          "aturan": null
+        },
+        {
+          "klaim": "Berdasarkan R5, villager_andi diklasifikasikan sebagai LibrarianWorker.",
+          "sitasi": [
+            "S5_c05"
+          ],
+          "aturan": "R5"
+        },
+        {
+          "klaim": "villager_andi menawarkan dua penawaran berbeda yang bertipe BookTradeOffer.",
+          "sitasi": [
+            "S6_c02"
+          ],
+          "aturan": null
+        },
+        {
+          "klaim": "Berdasarkan R11, villager_andi diklasifikasikan sebagai BookTrader.",
+          "sitasi": [
+            "S5_c11"
+          ],
+          "aturan": "R11"
+        },
+        {
+          "klaim": "villager_andi memiliki level perdagangan bernilai 4.",
+          "sitasi": [
+            "S6_c02"
+          ],
+          "aturan": null
+        },
+        {
+          "klaim": "Berdasarkan R7, villager_andi diklasifikasikan sebagai ExperiencedTrader.",
+          "sitasi": [
+            "S5_c07"
+          ],
+          "aturan": "R7"
+        },
+        {
+          "klaim": "villager_andi adalah LibrarianWorker yang juga BookTrader dan ExperiencedTrader.",
+          "sitasi": [
+            "S5_c05",
+            "S5_c11",
+            "S5_c07"
+          ],
+          "aturan": null
+        },
+        {
+          "klaim": "Berdasarkan R12, villager_andi diklasifikasikan sebagai EliteBookTrader.",
+          "sitasi": [
+            "S5_c12"
+          ],
+          "aturan": "R12"
+        }
+      ],
+      "chunk_terambil": [
+        "S4_c02",
+        "S6_c02",
+        "S5_c12",
+        "S5_c11",
+        "S5_c07",
+        "S5_c05",
+        "S5_c10",
+        "S5_c08"
+      ]
+    },
+    "benar_rag": null,
+    "tanpa_retrieval": "Tidak",
+    "benar_tanpa_retrieval": null,
+    "peringatan_rag": [],
+    "kategori_kesalahan": null,
+    "catatan": null,
+    "verifikasi": {
+      "status": "konsisten",
+      "klaim_rag": true
+    },
+    "faithfulness": null
+  },
+  {
+    "id": "Q08",
+    "jenis": "cq",
+    "pertanyaan": "Apakah villager_deni termasuk LicensedTrader?",
+    "jawaban_benar": "Tidak, villager_deni sedang ditangguhkan (SuspendedTrader) sehingga tidak bisa menjadi LicensedTrader.",
+    "aturan_terkait": [
+      "R13",
+      "R14"
+    ],
+    "sumber_terkait": [
+      "S4",
+      "S5",
+      "S6"
+    ],
+    "prolog": {
+      "kueri": "classify(villager_deni,licensed_trader)",
+      "jawaban": false
+    },
+    "benar_prolog": null,
+    "rag": {
+      "pertanyaan": "Apakah villager_deni termasuk LicensedTrader?",
+      "jawaban": "Tidak, villager_deni tidak termasuk LicensedTrader karena statusnya suspended.",
+      "abstain": false,
+      "sitasi": [
+        "S6_c05",
+        "S5_c14"
+      ],
+      "langkah_penalaran": [
+        {
+          "klaim": "villager_deni memiliki status suspended.",
+          "sitasi": [
+            "S6_c05"
+          ],
+          "aturan": null
+        },
+        {
+          "klaim": "villager_deni dengan status suspended tidak dapat diklasifikasikan sebagai LicensedTrader.",
+          "sitasi": [
+            "S5_c14"
+          ],
+          "aturan": "R14"
+        }
+      ],
+      "chunk_terambil": [
+        "S6_c05",
+        "S4_c03",
+        "S5_c13",
+        "S4_c04",
+        "S5_c14",
+        "S5_c07",
+        "S5_c08",
+        "S5_c11"
+      ]
+    },
+    "benar_rag": null,
+    "tanpa_retrieval": "Tidak",
+    "benar_tanpa_retrieval": null,
+    "peringatan_rag": [],
+    "kategori_kesalahan": null,
+    "catatan": null,
+    "verifikasi": {
+      "status": "konsisten",
+      "klaim_rag": false
+    },
+    "faithfulness": null
+  },
+  {
+    "id": "Q09",
+    "jenis": "cq",
+    "pertanyaan": "Apakah player_eka boleh bertransaksi jika izinnya tidak tercantum dalam daftar izin yang lengkap?",
+    "jawaban_benar": "Tidak, transaksi player_eka ditolak karena izinnya tidak tercatat di daftar izin yang lengkap.",
+    "aturan_terkait": [
+      "R15"
+    ],
+    "sumber_terkait": [
+      "S4",
+      "S5",
+      "S6"
+    ],
+    "prolog": {
+      "kueri": "classify(player_eka,authorized_transaction)",
+      "jawaban": false
+    },
+    "benar_prolog": null,
+    "rag": {
+      "pertanyaan": "Apakah player_eka boleh bertransaksi jika izinnya tidak tercantum dalam daftar izin yang lengkap?",
+      "jawaban": "Tidak, player_eka tidak boleh bertransaksi karena izinnya tidak tercatum dalam daftar izin lengkap yang valid.",
+      "abstain": false,
+      "sitasi": [
+        "S5_c15",
+        "S6_c07"
+      ],
+      "langkah_penalaran": [
+        {
+          "klaim": "Player_eka tidak memiliki izin yang tercatat dalam daftar izin lengkap.",
+          "sitasi": [
+            "S6_c07"
+          ],
+          "aturan": null
+        },
+        {
+          "klaim": "Transaksi komunitas ditolak jika pembeli tidak memiliki izin valid yang tercatat pada daftar izin lengkap (R15).",
+          "sitasi": [
+            "S5_c15"
+          ],
+          "aturan": "R15"
+        },
+        {
+          "klaim": "Karena player_eka tidak memiliki izin yang tercatat dalam daftar izin lengkap, transaksi komunitasnya ditolak.",
+          "sitasi": [
+            "S5_c15",
+            "S6_c07"
+          ],
+          "aturan": "R15"
+        }
+      ],
+      "chunk_terambil": [
+        "S4_c05",
+        "S6_c07",
+        "S5_c15",
+        "S5_c16",
+        "S5_c17",
+        "S4_c06",
+        "S4_c07",
+        "S6_c06"
+      ]
+    },
+    "benar_rag": null,
+    "tanpa_retrieval": "Tidak, player_eka tidak boleh bertransaksi jika izinnya tidak tercantum dalam daftar izin yang lengkap.",
+    "benar_tanpa_retrieval": null,
+    "peringatan_rag": [],
+    "kategori_kesalahan": null,
+    "catatan": null,
+    "verifikasi": {
+      "status": "konsisten",
+      "klaim_rag": false
+    },
+    "faithfulness": null
+  },
+  {
+    "id": "Q10",
+    "jenis": "cq",
+    "pertanyaan": "Apakah player_fajar dapat membeli 3 buku seharga 2 emerald per buku dengan saldo 5 emerald?",
+    "jawaban_benar": "Tidak, total biayanya 6 emerald sedangkan saldonya hanya 5 emerald.",
+    "aturan_terkait": [
+      "R16"
+    ],
+    "sumber_terkait": [
+      "S4",
+      "S5",
+      "S6"
+    ],
+    "prolog": {
+      "kueri": "classify(player_fajar,can_purchase_books)",
+      "jawaban": false
+    },
+    "benar_prolog": null,
+    "rag": {
+      "pertanyaan": "Apakah player_fajar dapat membeli 3 buku seharga 2 emerald per buku dengan saldo 5 emerald?",
+      "jawaban": "Tidak, player_fajar tidak dapat membeli 3 buku dengan saldo 5 emerald karena biaya totalnya adalah 6 emerald.",
+      "abstain": false,
+      "sitasi": [
+        "S6_c08",
+        "S6_c09",
+        "S4_c06"
+      ],
+      "langkah_penalaran": [
+        {
+          "klaim": "Player Fajar memiliki saldo emerald sebesar 5 emerald.",
+          "sitasi": [
+            "S6_c08"
+          ],
+          "aturan": null
+        },
+        {
+          "klaim": "Harga satuan buku adalah 2 emerald per buku dan kuantitas pembelian buku yang diperiksa adalah 3 buku per transaksi.",
+          "sitasi": [
+            "S6_c09"
+          ],
+          "aturan": null
+        },
+        {
+          "klaim": "Biaya total untuk membeli 3 buku adalah 3 buku × 2 emerald/buku = 6 emerald.",
+          "sitasi": [],
+          "aturan": null
+        },
+        {
+          "klaim": "Transaksi berhasil hanya jika jumlah inventaris untuk setiap jenis item yang dibutuhkan setidaknya sama dengan total kebutuhan jenis item tersebut.",
+          "sitasi": [
+            "S4_c06"
+          ],
+          "aturan": null
+        },
+        {
+          "klaim": "Player Fajar memiliki saldo emerald sebesar 5 emerald, yang kurang dari biaya total 6 emerald yang diperlukan.",
+          "sitasi": [],
+          "aturan": null
+        },
+        {
+          "klaim": "Oleh karena itu, transaksi pembelian 3 buku tidak dapat dilakukan dengan saldo 5 emerald.",
+          "sitasi": [],
+          "aturan": null
+        }
+      ],
+      "chunk_terambil": [
+        "S6_c08",
+        "S4_c06",
+        "S5_c11",
+        "S6_c09",
+        "S3_c29",
+        "S5_c16",
+        "S5_c08",
+        "S4_c02"
+      ]
+    },
+    "benar_rag": null,
+    "tanpa_retrieval": "Tidak",
+    "benar_tanpa_retrieval": null,
+    "peringatan_rag": [],
+    "kategori_kesalahan": null,
+    "catatan": null,
+    "verifikasi": {
+      "status": "konsisten",
+      "klaim_rag": false
+    },
+    "faithfulness": null
+  },
+  {
+    "id": "Q11",
+    "jenis": "cq",
+    "pertanyaan": "Apakah player_gita mendapat bonus mingguan jika memiliki 5 transaksi valid dalam minggu yang sama?",
+    "jawaban_benar": "Ya, karena 5 transaksi valid dalam satu minggu sudah memenuhi batas minimal lima transaksi.",
+    "aturan_terkait": [
+      "R17"
+    ],
+    "sumber_terkait": [
+      "S4",
+      "S5",
+      "S6"
+    ],
+    "prolog": {
+      "kueri": "classify(player_gita,bonus_eligible_player)",
+      "jawaban": true
+    },
+    "benar_prolog": null,
+    "rag": {
+      "pertanyaan": "Apakah player_gita mendapat bonus mingguan jika memiliki 5 transaksi valid dalam minggu yang sama?",
+      "jawaban": "Ya, player_gita mendapat bonus mingguan karena memiliki lima transaksi valid dalam periode mingguan yang sama.",
+      "abstain": false,
+      "sitasi": [
+        "S6_c10",
+        "S5_c17"
+      ],
+      "langkah_penalaran": [
+        {
+          "klaim": "Player Gita memiliki lima transaksi valid dalam periode mingguan 2026-W45.",
+          "sitasi": [
+            "S6_c10"
+          ],
+          "aturan": null
+        },
+        {
+          "klaim": "R17 menyatakan bahwa bonus mingguan diberikan jika jumlah transaksi valid pemain dalam minggu tersebut mencapai minimal lima.",
+          "sitasi": [
+            "S5_c17"
+          ],
+          "aturan": "R17"
+        }
+      ],
+      "chunk_terambil": [
+        "S6_c10",
+        "S4_c07",
+        "S5_c17",
+        "S4_c05",
+        "S4_c06",
+        "S5_c16",
+        "S5_c15",
+        "S6_c07"
+      ]
+    },
+    "benar_rag": null,
+    "tanpa_retrieval": "Ya",
+    "benar_tanpa_retrieval": null,
+    "peringatan_rag": [],
+    "kategori_kesalahan": null,
+    "catatan": null,
+    "verifikasi": {
+      "status": "konsisten",
+      "klaim_rag": true
+    },
+    "faithfulness": null
+  },
+  {
+    "id": "Q12",
+    "jenis": "parafrase",
+    "pertanyaan": "Bisakah Andi dikategorikan sebagai pekerja librarian?",
+    "jawaban_benar": "Ya, Andi memiliki profesi LibrarianProfession sehingga termasuk LibrarianWorker.",
+    "aturan_terkait": [
+      "R2",
+      "R5"
+    ],
+    "sumber_terkait": [
+      "S5",
+      "S6"
+    ],
+    "prolog": {
+      "kueri": "classify(villager_andi,librarian_worker)",
+      "jawaban": true
+    },
+    "benar_prolog": null,
+    "rag": null,
+    "benar_rag": null,
+    "tanpa_retrieval": "Tidak",
+    "benar_tanpa_retrieval": null,
+    "peringatan_rag": null,
+    "kategori_kesalahan": null,
+    "catatan": null,
+    "verifikasi": null,
+    "faithfulness": null
+  },
+  {
+    "id": "Q13",
+    "jenis": "parafrase",
+    "pertanyaan": "Deni sedang kena penangguhan. Apakah dia tetap bisa dianggap pedagang berlisensi?",
+    "jawaban_benar": "Tidak, trader yang ditangguhkan tidak boleh sekaligus menjadi LicensedTrader.",
+    "aturan_terkait": [
+      "R13",
+      "R14"
+    ],
+    "sumber_terkait": [
+      "S4",
+      "S5",
+      "S6"
+    ],
+    "prolog": {
+      "kueri": "classify(villager_deni,licensed_trader)",
+      "jawaban": false
+    },
+    "benar_prolog": null,
+    "rag": null,
+    "benar_rag": null,
+    "tanpa_retrieval": "Tidak",
+    "benar_tanpa_retrieval": null,
+    "peringatan_rag": null,
+    "kategori_kesalahan": null,
+    "catatan": null,
+    "verifikasi": null,
+    "faithfulness": null
+  },
+  {
+    "id": "Q14",
+    "jenis": "parafrase",
+    "pertanyaan": "Fajar cuma punya 5 emerald. Cukupkah untuk membeli 3 buku kalau satu buku harganya 2 emerald?",
+    "jawaban_benar": "Tidak cukup, Fajar butuh 6 emerald.",
+    "aturan_terkait": [
+      "R16"
+    ],
+    "sumber_terkait": [
+      "S4",
+      "S5",
+      "S6"
+    ],
+    "prolog": {
+      "kueri": "classify(player_fajar,can_purchase_books)",
+      "jawaban": false
+    },
+    "benar_prolog": null,
+    "rag": null,
+    "benar_rag": null,
+    "tanpa_retrieval": "Tidak",
+    "benar_tanpa_retrieval": null,
+    "peringatan_rag": null,
+    "kategori_kesalahan": null,
+    "catatan": null,
+    "verifikasi": null,
+    "faithfulness": null
+  },
+  {
+    "id": "Q15",
+    "jenis": "parafrase",
+    "pertanyaan": "Apakah Andi memenuhi syarat sebagai trader buku elit?",
+    "jawaban_benar": "Ya, Andi adalah pustakawan, menawarkan buku, dan levelnya 4 sehingga termasuk EliteBookTrader.",
+    "aturan_terkait": [
+      "R5",
+      "R7",
+      "R11",
+      "R12"
+    ],
+    "sumber_terkait": [
+      "S4",
+      "S5",
+      "S6"
+    ],
+    "prolog": {
+      "kueri": "classify(villager_andi,elite_book_trader)",
+      "jawaban": true
+    },
+    "benar_prolog": null,
+    "rag": null,
+    "benar_rag": null,
+    "tanpa_retrieval": "Tidak",
+    "benar_tanpa_retrieval": null,
+    "peringatan_rag": null,
+    "kategori_kesalahan": null,
+    "catatan": null,
+    "verifikasi": null,
+    "faithfulness": null
+  },
+  {
+    "id": "Q16",
+    "jenis": "twist",
+    "pertanyaan": "Apakah Citra tergolong EliteBookTrader hanya karena level perdagangannya 5?",
+    "jawaban_benar": "Tidak dapat diklasifikasikan sebagai EliteBookTrader dari fakta yang tersedia. Level memenuhi R7, tetapi syarat pustakawan dan pedagang buku belum terbukti.",
+    "aturan_terkait": [
+      "R7",
+      "R12"
+    ],
+    "sumber_terkait": [
+      "S4",
+      "S5",
+      "S6"
+    ],
+    "prolog": null,
+    "benar_prolog": null,
+    "rag": null,
+    "benar_rag": null,
+    "tanpa_retrieval": "Tidak",
+    "benar_tanpa_retrieval": null,
+    "peringatan_rag": null,
+    "kategori_kesalahan": null,
+    "catatan": null,
+    "verifikasi": null,
+    "faithfulness": null
+  },
+  {
+    "id": "Q17",
+    "jenis": "twist",
+    "pertanyaan": "Di pasar komunitas, apakah saldo tepat 8 emerald memenuhi syarat inventaris untuk membeli 4 buku seharga 2 emerald per buku?",
+    "jawaban_benar": "Ya, kebutuhan total 8 emerald dan saldo tepat memenuhi batas minimum.",
+    "aturan_terkait": [
+      "R16"
+    ],
+    "sumber_terkait": [
+      "S4",
+      "S5"
+    ],
+    "prolog": null,
+    "benar_prolog": null,
+    "rag": null,
+    "benar_rag": null,
+    "tanpa_retrieval": "Tidak",
+    "benar_tanpa_retrieval": null,
+    "peringatan_rag": null,
+    "kategori_kesalahan": null,
+    "catatan": null,
+    "verifikasi": null,
+    "faithfulness": null
+  },
+  {
+    "id": "Q18",
+    "jenis": "twist",
+    "pertanyaan": "Pemain menyelesaikan empat transaksi valid dan satu transaksi batal pada minggu kalender yang sama. Apakah ia mendapat bonus komunitas?",
+    "jawaban_benar": "Tidak. Hanya empat transaksi valid yang dihitung.",
+    "aturan_terkait": [
+      "R17"
+    ],
+    "sumber_terkait": [
+      "S4",
+      "S5"
+    ],
+    "prolog": null,
+    "benar_prolog": null,
+    "rag": null,
+    "benar_rag": null,
+    "tanpa_retrieval": "Ya",
+    "benar_tanpa_retrieval": null,
+    "peringatan_rag": null,
+    "kategori_kesalahan": null,
+    "catatan": null,
+    "verifikasi": null,
+    "faithfulness": null
+  },
+  {
+    "id": "Q19",
+    "jenis": "tak_terjawab",
+    "pertanyaan": "Berapa biaya administrasi dalam emerald untuk memperpanjang permit_1 di pasar komunitas?",
+    "jawaban_benar": "Abstain. Korpus tidak menyebut biaya perpanjangan permit_1.",
+    "aturan_terkait": [],
+    "sumber_terkait": [],
+    "prolog": null,
+    "benar_prolog": null,
+    "rag": null,
+    "benar_rag": null,
+    "tanpa_retrieval": "Biaya administrasi untuk memperpanjang permit_1 di pasar komunitas dalam Emerald tidak tersedia dalam informasi yang diberikan. Perlu memeriksa dokumentasi resmi atau kontak tim support Emerald untuk mendapatkan detail spesifik.",
+    "benar_tanpa_retrieval": null,
+    "peringatan_rag": null,
+    "kategori_kesalahan": null,
+    "catatan": null,
+    "verifikasi": null,
+    "faithfulness": null
+  },
+  {
+    "id": "Q20",
+    "jenis": "tak_terjawab",
+    "pertanyaan": "Berapa koordinat X, Y, dan Z lokasi awal villager_budi di dunia pasar komunitas ini?",
+    "jawaban_benar": "Abstain. Korpus tidak mencatat koordinat villager_budi.",
+    "aturan_terkait": [],
+    "sumber_terkait": [],
+    "prolog": null,
+    "benar_prolog": null,
+    "rag": null,
+    "benar_rag": null,
+    "tanpa_retrieval": "X: 128, Y: 64, Z: 128",
+    "benar_tanpa_retrieval": null,
+    "peringatan_rag": null,
+    "kategori_kesalahan": null,
+    "catatan": null,
+    "verifikasi": null,
+    "faithfulness": null
+  },
+  {
+    "id": "Q21",
+    "jenis": "tak_terjawab",
+    "pertanyaan": "Siapa nama petugas yang menandatangani surat penangguhan villager_deni?",
+    "jawaban_benar": "Abstain. Korpus tidak menyebut penandatangan surat penangguhan villager_deni.",
+    "aturan_terkait": [],
+    "sumber_terkait": [],
+    "prolog": null,
+    "benar_prolog": null,
+    "rag": null,
+    "benar_rag": null,
+    "tanpa_retrieval": "villager_deni",
+    "benar_tanpa_retrieval": null,
+    "peringatan_rag": null,
+    "kategori_kesalahan": null,
+    "catatan": null,
+    "verifikasi": null,
+    "faithfulness": null
+  },
+  {
+    "id": "Q22",
+    "jenis": "multi_sumber",
+    "pertanyaan": "Siapa di antara Andi dan Citra yang memegang izin valid sekaligus tercatat di daftar izin pasar komunitas?",
+    "jawaban_benar": "Hanya Andi. Andi memegang permit_1 dan Citra memegang permit_2. Hanya permit_1 yang tercatat.",
+    "aturan_terkait": [
+      "R13",
+      "R15"
+    ],
+    "sumber_terkait": [
+      "S4",
+      "S5",
+      "S6"
+    ],
+    "prolog": null,
+    "benar_prolog": null,
+    "rag": null,
+    "benar_rag": null,
+    "tanpa_retrieval": "Citra",
+    "benar_tanpa_retrieval": null,
+    "peringatan_rag": null,
+    "kategori_kesalahan": null,
+    "catatan": null,
+    "verifikasi": null,
+    "faithfulness": null
+  },
+  {
+    "id": "Q23",
+    "jenis": "multi_sumber",
+    "pertanyaan": "Berdasarkan saldo Fajar serta harga dan kuantitas buku yang tercatat di pasar komunitas, berapa emerald tambahan yang ia perlukan?",
+    "jawaban_benar": "Satu emerald. Tiga buku berharga 6 emerald dan saldo Fajar 5 emerald.",
+    "aturan_terkait": [
+      "R16"
+    ],
+    "sumber_terkait": [
+      "S4",
+      "S5",
+      "S6"
+    ],
+    "prolog": null,
+    "benar_prolog": null,
+    "rag": null,
+    "benar_rag": null,
+    "tanpa_retrieval": "Tidak ada informasi yang diberikan tentang saldo Fajar, harga, atau kuantitas buku di pasar komunitas. Oleh karena itu, tidak mungkin menghitung emerald tambahan yang diperlukan.",
+    "benar_tanpa_retrieval": null,
+    "peringatan_rag": null,
+    "kategori_kesalahan": null,
+    "catatan": null,
+    "verifikasi": null,
+    "faithfulness": null
+  },
+  {
+    "id": "Q24",
+    "jenis": "multi_sumber",
+    "pertanyaan": "Siapa di antara Andi dan Budi yang memenuhi syarat sebagai pedagang dengan beberapa penawaran, dan penawaran apa yang membuktikannya?",
+    "jawaban_benar": "Hanya Andi. Ia menawarkan book_offer_1 dan book_offer_2. Budi hanya menawarkan food_offer_1.",
+    "aturan_terkait": [
+      "R8"
+    ],
+    "sumber_terkait": [
+      "S5",
+      "S6"
+    ],
+    "prolog": null,
+    "benar_prolog": null,
+    "rag": null,
+    "benar_rag": null,
+    "tanpa_retrieval": "Andi memenuhi syarat sebagai pedagang dengan beberapa penawaran. Penawaran yang membuktikannya adalah: 1. Penawaran untuk menjual 100 buah apel dengan harga Rp 10.000 per buah, 2. Penawaran untuk menjual 50 buah jeruk dengan harga Rp 8.000 per buah, 3. Penawaran untuk menjual 200 buah mangga dengan harga Rp 5.000 per buah.",
+    "benar_tanpa_retrieval": null,
+    "peringatan_rag": null,
+    "kategori_kesalahan": null,
+    "catatan": null,
+    "verifikasi": null,
+    "faithfulness": null
+  }
+]
