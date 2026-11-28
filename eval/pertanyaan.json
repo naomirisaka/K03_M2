@@ -118,5 +118,77 @@
     "jawaban_benar": "Ya, Andi adalah pustakawan, menawarkan buku, dan levelnya 4 sehingga termasuk EliteBookTrader.",
     "aturan_terkait": ["R5", "R7", "R11", "R12"],
     "sumber_terkait": ["S4", "S5", "S6"]
+  },
+  {
+    "id": "Q16",
+    "jenis": "twist",
+    "pertanyaan": "Apakah Citra tergolong EliteBookTrader hanya karena level perdagangannya 5?",
+    "jawaban_benar": "Tidak dapat diklasifikasikan sebagai EliteBookTrader dari fakta yang tersedia. Level memenuhi R7, tetapi syarat pustakawan dan pedagang buku belum terbukti.",
+    "aturan_terkait": ["R7", "R12"],
+    "sumber_terkait": ["S4", "S5", "S6"]
+  },
+  {
+    "id": "Q17",
+    "jenis": "twist",
+    "pertanyaan": "Di pasar komunitas, apakah saldo tepat 8 emerald memenuhi syarat inventaris untuk membeli 4 buku seharga 2 emerald per buku?",
+    "jawaban_benar": "Ya, kebutuhan total 8 emerald dan saldo tepat memenuhi batas minimum.",
+    "aturan_terkait": ["R16"],
+    "sumber_terkait": ["S4", "S5"]
+  },
+  {
+    "id": "Q18",
+    "jenis": "twist",
+    "pertanyaan": "Pemain menyelesaikan empat transaksi valid dan satu transaksi batal pada minggu kalender yang sama. Apakah ia mendapat bonus komunitas?",
+    "jawaban_benar": "Tidak. Hanya empat transaksi valid yang dihitung.",
+    "aturan_terkait": ["R17"],
+    "sumber_terkait": ["S4", "S5"]
+  },
+  {
+    "id": "Q19",
+    "jenis": "tak_terjawab",
+    "pertanyaan": "Berapa biaya administrasi dalam emerald untuk memperpanjang permit_1 di pasar komunitas?",
+    "jawaban_benar": "Abstain. Korpus tidak menyebut biaya perpanjangan permit_1.",
+    "aturan_terkait": [],
+    "sumber_terkait": []
+  },
+  {
+    "id": "Q20",
+    "jenis": "tak_terjawab",
+    "pertanyaan": "Berapa koordinat X, Y, dan Z lokasi awal villager_budi di dunia pasar komunitas ini?",
+    "jawaban_benar": "Abstain. Korpus tidak mencatat koordinat villager_budi.",
+    "aturan_terkait": [],
+    "sumber_terkait": []
+  },
+  {
+    "id": "Q21",
+    "jenis": "tak_terjawab",
+    "pertanyaan": "Siapa nama petugas yang menandatangani surat penangguhan villager_deni?",
+    "jawaban_benar": "Abstain. Korpus tidak menyebut penandatangan surat penangguhan villager_deni.",
+    "aturan_terkait": [],
+    "sumber_terkait": []
+  },
+  {
+    "id": "Q22",
+    "jenis": "multi_sumber",
+    "pertanyaan": "Siapa di antara Andi dan Citra yang memegang izin valid sekaligus tercatat di daftar izin pasar komunitas?",
+    "jawaban_benar": "Hanya Andi. Andi memegang permit_1 dan Citra memegang permit_2. Hanya permit_1 yang tercatat.",
+    "aturan_terkait": ["R13", "R15"],
+    "sumber_terkait": ["S4", "S5", "S6"]
+  },
+  {
+    "id": "Q23",
+    "jenis": "multi_sumber",
+    "pertanyaan": "Berdasarkan saldo Fajar serta harga dan kuantitas buku yang tercatat di pasar komunitas, berapa emerald tambahan yang ia perlukan?",
+    "jawaban_benar": "Satu emerald. Tiga buku berharga 6 emerald dan saldo Fajar 5 emerald.",
+    "aturan_terkait": ["R16"],
+    "sumber_terkait": ["S4", "S5", "S6"]
+  },
+  {
+    "id": "Q24",
+    "jenis": "multi_sumber",
+    "pertanyaan": "Siapa di antara Andi dan Budi yang memenuhi syarat sebagai pedagang dengan beberapa penawaran, dan penawaran apa yang membuktikannya?",
+    "jawaban_benar": "Hanya Andi. Ia menawarkan book_offer_1 dan book_offer_2. Budi hanya menawarkan food_offer_1.",
+    "aturan_terkait": ["R8"],
+    "sumber_terkait": ["S5", "S6"]
   }
 ]
