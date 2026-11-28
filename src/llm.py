@@ -49,7 +49,7 @@ def chat(pesan_sistem, pesan_pengguna, format_json=False):
         "options": {"temperature": config.TEMPERATURE},
     }
     if format_json:
-        payload["format"] = "json"
+        payload["format"] = "json" if format_json is True else format_json
     data = _post("/api/chat", payload)
     return _buang_think(data["message"]["content"])
 

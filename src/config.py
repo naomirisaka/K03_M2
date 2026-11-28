@@ -1,8 +1,9 @@
 from pathlib import Path
+from os import environ
 
 ROOT = Path(__file__).resolve().parent.parent
 
-OLLAMA_URL = "http://localhost:11434"
+OLLAMA_URL = environ.get("OLLAMA_URL", "http://localhost:11434").rstrip("/")
 MODEL_LLM = "qwen3:4b"
 MODEL_EMBEDDING = "bge-m3"
 TEMPERATURE = 0

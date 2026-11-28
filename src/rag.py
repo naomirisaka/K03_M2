@@ -206,7 +206,19 @@ def buat_jawaban(pertanyaan, chunk_terambil):
 
 
 def jawab_tanpa_retrieval(pertanyaan):
-    return llm.chat(
-        "Jawab pertanyaan berikut dengan singkat dan jelas dalam bahasa Indonesia.",
+    skema = {
+        "type": "object",
+        "properties": {"jawaban": {"type": "string"}},
+        "required": ["jawaban"],
+        "additionalProperties": False,
+    }
+    respons = llm.chat(
+        "Jawab pertanyaan dengan singkat dan jelas dalam bahasa Indonesia. "
+        "Keluarkan objek JSON dengan satu kolom jawaban.",
         pertanyaan,
+        format_json=skema,
     )
+    data = _ekstrak_json(respons)
+    if not isinstance(data, dict) or not isinstance(data.get("jawaban"), str) or not data["jawaban"].strip():
+        raise llm.OllamaError("Qwen tanpa retrieval tidak menghasilkan jawaban yang valid.")
+    return data["jawaban"].strip()
