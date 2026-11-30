@@ -16,6 +16,8 @@ def _post(endpoint, payload):
     url = f"{config.OLLAMA_URL}{endpoint}"
     try:
         respons = requests.post(url, json=payload, timeout=config.TIMEOUT_DETIK)
+    except requests.exceptions.Timeout as e:
+        raise OllamaError(f"Permintaan Ollama melewati {config.TIMEOUT_DETIK} detik.") from e
     except requests.exceptions.ConnectionError:
         raise OllamaError(
             f"Tidak dapat terhubung ke Ollama di {config.OLLAMA_URL}. "
@@ -73,7 +75,7 @@ def cek_ollama():
         ada = model in nama_model or f"{model}:latest" in nama_model
         status = "OK" if ada else "BELUM ADA"
         print(f"[{status}] {model}", file=sys.stderr)
-        if not ada and model == config.MODEL_LLM:
+        if not ada:
             aman = False
     return aman
 
@@ -81,4 +83,14 @@ def cek_ollama():
 if __name__ == "__main__":
     if not cek_ollama():
         sys.exit(1)
-    print(chat("Jawab dengan singkat.", "Sebutkan satu buah berwarna kuning."))
+    try:
+        jawaban = chat(
+            'Balas dengan objek JSON satu kolom "jawaban".',
+            "Sebutkan satu buah berwarna kuning.",
+            format_json=True,
+        )
+        print(jawaban)
+        print(f"Embedding: {len(embed('uji koneksi')[0])} dimensi", file=sys.stderr)
+    except OllamaError as e:
+        print(f"[GAGAL] {e}", file=sys.stderr)
+        sys.exit(1)
