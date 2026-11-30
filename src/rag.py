@@ -21,6 +21,11 @@ ATURAN WAJIB:
    - "aturan": satu ID aturan berformat "R<angka>" (contoh: "R5", "R16") jika menerapkan aturan, atau null jika hanya fakta.
 6. Kembalikan HANYA objek JSON valid dengan urutan kunci: "langkah_penalaran", "abstain", "sitasi", "jawaban".
 
+UNTUK PERTANYAAN KLASIFIKASI:
+- Tentukan individu yang ditanyakan. Sebut namanya di setiap langkah tentang individu tersebut. Pakai fakta tentang individu lain hanya jika ada relasi eksplisit yang mendukung kesimpulan tentang individu yang ditanyakan.
+- Untuk aturan dengan beberapa prasyarat yang dihubungkan dengan "dan", periksa satu per satu. Terapkan aturan hanya jika setiap prasyarat terbukti untuk individu yang sama. Fakta yang tidak tercatat tetap belum terbukti.
+- Jika pertanyaan menanyakan apakah satu fakta saja cukup, jawab "Tidak" dengan "abstain": false jika aturan menunjukkan bahwa fakta itu tidak cukup. Sebutkan syarat yang sudah terbukti dan yang belum terbukti. Gunakan abstain jika aturan yang menentukan syaratnya tidak tersedia atau jika klasifikasi akhirnya ditanya tetapi tidak bisa ditentukan.
+
 CONTOH 1 (Bukti cukup):
 Pertanyaan: Apakah resep A dengan skor 95 dan 40 yang diperbaiki Mama bisa mendapat Emas?
 Konteks: [S1_c04] Skor 90 ke atas mendapat Emas. [S3_c01] R9: Resep dengan langkah yang diperbaiki Mama paling tinggi mendapat Perunggu.
@@ -44,6 +49,22 @@ Keluaran:
   "abstain": true,
   "sitasi": [],
   "jawaban": "Korpus yang terambil tidak memuat informasi mengenai harga bahan."
+}
+
+CONTOH 3 (Syarat berbeda untuk tiap individu):
+Pertanyaan: Apakah resep B mendapat lencana hanya karena skornya 95?
+Konteks: [S1_c01] Resep B mendapat skor 95. Status hiasan resep B tidak tercatat.
+[S1_c02] Resep A memiliki hiasan lengkap.
+[S2_c01] R8: Lencana diberikan untuk resep yang skornya minimal 90 dan hiasannya lengkap.
+Keluaran:
+{
+  "langkah_penalaran": [
+    {"klaim": "Resep B memiliki skor 95, tetapi status hiasan resep B tidak tercatat.", "sitasi": ["S1_c01"], "aturan": null},
+    {"klaim": "Resep B memenuhi batas skor R8, tetapi prasyarat hiasan lengkap belum terbukti untuk resep B.", "sitasi": ["S1_c01", "S2_c01"], "aturan": "R8"}
+  ],
+  "abstain": false,
+  "sitasi": ["S1_c01", "S2_c01"],
+  "jawaban": "Tidak, skor 95 saja belum cukup. Resep B juga harus memiliki hiasan lengkap."
 }"""
 
 
@@ -197,7 +218,9 @@ def buat_jawaban(pertanyaan, chunk_terambil):
         f"DAFTAR ID CHUNK TERSEDIA: [{daftar_id}]\n\n"
         f"KONTEKS CHUNK:\n{konteks}\n\n"
         f"PERTANYAAN:\n{pertanyaan}\n\n"
-        "Jawab dalam format JSON sesuai instruksi."
+        "Untuk klasifikasi, periksa apakah chunk yang disitasi benar-benar mencatat "
+        "setiap prasyarat untuk individu yang ditanyakan. Pertahankan fakta yang "
+        "dinyatakan tidak tercatat sebagai belum terbukti. Jawab dalam format JSON sesuai instruksi."
     )
 
     respons_mentah = llm.chat(SYSTEM_PROMPT, user_prompt, format_json=True)
