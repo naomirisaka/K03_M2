@@ -82,7 +82,9 @@ def main():
         print("| " + " | ".join([jenis, str(len(kelompok)), *sel]) + " |")
 
     salah = [q for q in hasil if q.get("benar_rag") is False]
-    print(f"\nRAG salah yang sudah dinilai: {len(salah)}")
+    dinilai_rag = sum(type(q.get("benar_rag")) is bool for q in hasil if q.get("rag") is not None)
+    print(f"\nPenilaian RAG: {dinilai_rag}/{sum(q.get('rag') is not None for q in hasil)} keluaran; "
+          f"{len(salah)} jawaban salah tercatat")
     for kategori in KATEGORI:
         kasus = [q for q in salah if q.get("kategori_kesalahan") == kategori]
         contoh = f" ({kasus[0]['id']}: {kasus[0].get('catatan') or 'catatan kosong'})" if kasus else ""

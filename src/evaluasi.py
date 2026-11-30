@@ -31,6 +31,19 @@ def simpan(hasil):
     Path(file.name).replace(path)
 
 
+def periksa_klasifikasi(baris, pemetaan):
+    if baris["rag"] is None or not pemetaan or pemetaan["pertanyaan"] != baris["pertanyaan"]:
+        return False
+    prolog = baris["prolog"] or klasifikasi(pemetaan)
+    pemeriksaan = verifikasi(baris["rag"], prolog)
+    if baris["prolog"] is None:
+        pemeriksaan["prolog"] = prolog
+    if baris["verifikasi"] == pemeriksaan:
+        return False
+    baris["verifikasi"] = pemeriksaan
+    return True
+
+
 def main():
     parser = argparse.ArgumentParser(description="Eksperimen tiga sistem dan ablasi sitasi")
     parser.add_argument("--sistem", nargs="+", choices=["prolog", "rag", "tanpa_retrieval"],
@@ -79,6 +92,8 @@ def main():
         baris = hasil[identitas]
         print(f"Menjalankan {identitas}", file=sys.stderr)
         if args.faithfulness:
+            if baris["faithfulness"] is not None and not args.ulang:
+                continue
             rag = baris["rag"]
             if (not rag or rag["abstain"] or not rag["sitasi"] or baris["benar_rag"] is False
                     or (baris["benar_rag"] is not True and not args.pilot)):
@@ -113,8 +128,10 @@ def main():
                 if sistem == "rag":
                     for kolom in ("kategori_kesalahan", "catatan", "faithfulness"):
                         baris[kolom] = None
-            if baris["rag"] is not None and baris["prolog"] is not None:
-                baris["verifikasi"] = verifikasi(baris["rag"], baris["prolog"])
+            if sistem in {"rag", "prolog"}:
+                periksa_klasifikasi(baris, kueri.get(identitas))
+            simpan(hasil)
+        if baris["verifikasi"] is None and periksa_klasifikasi(baris, kueri.get(identitas)):
             simpan(hasil)
 
 

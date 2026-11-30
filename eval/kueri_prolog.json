@@ -73,5 +73,10 @@
     "pertanyaan": "Apakah Andi memenuhi syarat sebagai trader buku elit?",
     "individu": "villager_andi",
     "kelas": "elite_book_trader"
+  },
+  "Q16": {
+    "pertanyaan": "Apakah Citra tergolong EliteBookTrader hanya karena level perdagangannya 5?",
+    "individu": "villager_citra",
+    "kelas": "elite_book_trader"
   }
 }
