@@ -15,7 +15,7 @@ HTML_PAGE = """
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>IF4070 RAG Assistant — K03</title>
+<title>Minecraft Village Trading League RAG Assistant</title>
 
 <style>
 @font-face {
