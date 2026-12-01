@@ -1,4 +1,3 @@
-"""Rekap keluaran dan keputusan manual kelompok."""
 import argparse
 from collections import Counter
 import json

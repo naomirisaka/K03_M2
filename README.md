@@ -1,184 +1,281 @@
-# K03_M2 · Minecraft Village Trading League
+# K03_M2 · Minecraft Village Trading League RAG
 
-Sistem RAG Milestone 2 IF4070 untuk klasifikasi dan penalaran tentang pasar villager. Qwen berjalan secara lokal melalui Ollama. Evaluator membandingkan RAG, Qwen tanpa retrieval, dan basis pengetahuan Prolog Milestone 1.
+Sistem retrieval-augmented generation (RAG) untuk menjawab pertanyaan seputar pasar villager Minecraft, mulai dari klasifikasi villager, izin dagang, sampai house rules pasar komunitas. Setiap jawaban dilengkapi explanation terstruktur berupa citation ke chunk korpus dan reasoning chain yang merujuk ID aturan (R1 sampai R17).
 
-## Persiapan
+## Tim
 
-### 1. Pasang Python dan Ollama
+| Nama                 | NIM      |
+| -------------------- | -------- |
+| Sabilul Huda         | 13523072 |
+| Farrel Athalla Putra | 13523118 |
+| Naomi Risaka Sitorus | 13523122 |
 
-- Python 3.10 atau lebih baru
-- Di Debian/Ubuntu, pasang paket `python3-venv` sesuai versi Python.
-- Ollama, unduh di https://ollama.com/download (tersedia untuk Windows, macOS, dan Linux)
+Video penjelasan: [Google Drive](https://drive.google.com/file/d/1LGyP1V4K23xTwtkf36aGiHeTTEGUyYPJ/view?usp=sharing)
 
-### 2. Unduh model
-Jalankan
-```bash
-ollama serve
+## Model dan Konfigurasi
+
+| Komponen        | Pilihan                                     |
+| --------------- | ------------------------------------------- |
+| LLM             | `qwen3:4b` (Qwen3, 4B parameter) via Ollama |
+| Embedding model | `bge-m3` (1024 dimensi) via Ollama          |
+| Temperature     | 0                                           |
+| Top-k chunk     | 8                                           |
+
+Semua konfigurasi ada di `src/config.py`. Jika ingin mengganti LLM, ubah `MODEL_LLM` ke model Qwen lain dengan ukuran maksimal 8B, misalnya `qwen3:8b`.
+
+## Cara Kerja
+
+```
+pertanyaan
+   │
+   ▼
+query expansion (ontologi OWL)
+   │
+   ▼
+hybrid retrieval: semantic (bge-m3) + BM25 + knowledge graph + ontology score
+   │  digabung dengan Reciprocal Rank Fusion, ambil top-8
+   ▼
+Qwen3 4B (prompt + few-shot, output JSON)
+   │
+   ▼
+validasi output: citation dan ID aturan dicek ulang terhadap chunk yang terambil
+   │
+   ▼
+JSON jawaban + explanation
 ```
 
-Jika layanan sudah berjalan, lanjutkan ke pengunduhan model.
+- **Korpus.** Dokumen di `data/sumber/` (S1 sampai S6) dipecah per bagian dokumen. Satu aturan jadi satu chunk dan satu individu jadi satu chunk. Hasilnya disimpan di `data/chunks.jsonl` dengan ID stabil berformat `S<kode>_c<nomor>`, misalnya `S5_c12`.
+- **Retrieval.** Pertanyaan diperluas dengan sinonim, superclass, dan subclass dari ontologi Milestone 1 (`data/K03_M1P1_ontologi.owl`). Empat ranking digabung dengan RRF.
+- **Generation.** Qwen diminta menjawab hanya dari konteks dan mengeluarkan JSON berisi jawaban, citation, dan reasoning steps.
+- **Validasi.** Citation yang tidak ada di chunk terambil dibuang. ID aturan hanya diterima kalau muncul di teks chunk terambil. Jika tidak ada citation yang valid, jawaban otomatis diubah jadi abstain.
 
-Biarkan, lalu buka terminal baru dan jalankan
+## Sumber Korpus
+
+| Kode | Dokumen                                  |
+| ---- | ---------------------------------------- |
+| S1   | Mojang, _Valiant Villagers_ (2019)       |
+| S2   | Minecraft Wiki, _Villager_ (snapshot)    |
+| S3   | Minecraft Wiki, _Trading_ (snapshot)     |
+| S4   | House rules pasar villager komunitas     |
+| S5   | Daftar aturan R1 sampai R17              |
+| S6   | Data individu (villager, player, permit) |
+
+## Instalasi
+
+### Prasyarat
+
+- Python 3.10 atau lebih baru
+- [Ollama](https://ollama.com/download)
+- [SWI-Prolog](https://www.swi-prolog.org/download/stable) 9.x, hanya untuk evaluasi dan verifikasi Prolog
+
+### 1. Clone repository
+
+```bash
+git clone https://github.com/naomirisaka/K03_M2.git
+cd K03_M2
+```
+
+### 2. Pull model
+
+Pastikan Ollama sudah jalan (aplikasi Ollama terbuka, atau jalankan `ollama serve` di terminal terpisah), lalu
+
 ```bash
 ollama pull qwen3:4b
 ollama pull bge-m3
 ```
 
-`qwen3:4b` membutuhkan RAM sekitar 4 sampai 6 GB. Model lain boleh dipakai selama masih keluarga Qwen dengan ukuran maksimal 8B parameter, misalnya `qwen3:8b`. Ganti `MODEL_LLM` di `src/config.py` jika memakai model lain.
+### 3. Install dependency
 
-`bge-m3` dipakai sebagai model embedding karena mendukung banyak bahasa, sedangkan pertanyaan berbahasa Indonesia dan sebagian besar sumber berbahasa Inggris. Embedding chunk disimpan di folder `indeks/` saat pertama kali dijalankan.
-
-### 3. Ambil repositori kelompok
-
-Gunakan akun GitHub yang memiliki akses ke repositori K03_M2.
-
-```bash
-git clone git@github.com:naomirisaka/K03_M2.git
-cd K03_M2
-```
-
-Akun asisten `wigaandini` memerlukan akses sebagai *collaborator* agar dapat menilai versi final.
-
-### 4. Install dependensi
+Linux atau macOS
 
 ```bash
 python -m venv .venv
 source .venv/bin/activate
-python -m pip install -r requirements.txt
+pip install -r requirements.txt
 ```
 
-Di Windows PowerShell, buat lingkungan dengan `py -m venv .venv`, lalu aktifkan dengan
-`.venv\Scripts\Activate.ps1`. Pasang dependensi dengan `python -m pip install -r requirements.txt`.
+Windows PowerShell
 
-### 5. Uji koneksi ke model
+```powershell
+py -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+```
+
+### 4. Cek koneksi
 
 ```bash
 python src/llm.py
-python src/ask.py "Apa itu ontologi?" --tanpa-retrieval
 ```
 
-Jika kedua perintah menghasilkan jawaban dan uji embedding mencetak 1024 dimensi, model siap digunakan.
+Jika berhasil, akan muncul `[OK]` untuk kedua model, satu jawaban JSON dari Qwen, dan `Embedding: 1024 dimensi`.
 
-## Struktur
+## Penggunaan
 
-```
-src/
-  config.py            konfigurasi model, path, dan jumlah chunk
-  llm.py               koneksi ke Ollama, fungsi chat() dan embed()
-  korpus.py            pembentukan dan pemuatan chunks.jsonl
-  rag.py               retrieval dan pembentukan jawaban
-  format_keluaran.py   validasi format keluaran
-  ask.py               antarmuka command line
-  evaluasi.py          menjalankan seluruh pertanyaan evaluasi
-data/
-  sumber/              dokumen sumber dari Milestone 1
-  chunks.jsonl         dihasilkan oleh src/korpus.py
-eval/
-  pertanyaan.json      pertanyaan evaluasi
-  hasil_evaluasi.json  dihasilkan oleh src/evaluasi.py
-doc/                   laporan
-contoh/                contoh format chunks.jsonl
-```
+Jalankan semua perintah dari root repository.
 
-## Menjalankan
+### Build korpus
 
-Jalankan semua perintah dari root repositori setelah lingkungan virtual aktif.
-Bangun korpus dan uji ketiga mode CLI dengan satu pertanyaan dari bank.
+`data/chunks.jsonl` sudah tersedia. Untuk membangun ulang dari `data/sumber/`
 
 ```bash
 python src/korpus.py
-python src/ask.py "Apakah villager_andi tergolong LibrarianWorker atau pekerja pustakawan?"
-python src/ask.py "Apakah villager_andi tergolong LibrarianWorker atau pekerja pustakawan?" --tanpa-retrieval
-python src/ask.py "Apakah villager_andi tergolong LibrarianWorker atau pekerja pustakawan?" --kecualikan S6_c02 S5_c05
 ```
 
-Keluaran `ask.py` berupa JSON. Periksa `chunk_terambil` pada perintah terakhir
-untuk memastikan kedua ID yang dikecualikan absen.
-
-### Evaluasi dan penilaian kelompok
-
-Pasang SWI-Prolog 9.x dan pastikan `swipl --version` dapat dijalankan. Snapshot asli
-`kb.pl` dan `abox.pl` dari commit `42dca8f` K03_M1P2 tersedia di `data/prolog/`.
-Bank evaluasi berisi 11 CQ, 4 parafrase, serta masing-masing 3 pertanyaan *twist*,
-*tak_terjawab*, dan *multi_sumber*. CQ3 menguji kedua individu dalam satu pertanyaan.
+### Bertanya lewat CLI
 
 ```bash
-export PYTHONHASHSEED=0
-python src/evaluasi.py --sistem prolog
-python src/evaluasi.py --sistem tanpa_retrieval
-python src/evaluasi.py --sistem rag
-python src/evaluasi.py --faithfulness Q01 Q02 Q04 Q05 --pilot --ulang
-python src/ringkasan_evaluasi.py
+# RAG lengkap
+python src/ask.py "Apakah villager_andi termasuk EliteBookTrader?"
+
+# Qwen tanpa retrieval
+python src/ask.py "Apakah villager_andi termasuk EliteBookTrader?" --tanpa-retrieval
+
+# RAG dengan chunk tertentu dibuang sebelum retrieval
+python src/ask.py "Apakah villager_andi termasuk EliteBookTrader?" --kecualikan S6_c02 S5_c12
 ```
 
-Perintah ablasi di atas mereproduksi empat pilot Anggota 3 dan memerlukan jawaban awal
-bersitasi. Untuk eksperimen resmi, pilih sedikitnya 10 jawaban RAG yang dikonfirmasi benar
-oleh penilai dan jalankan `--faithfulness ID...` tanpa `--pilot`. Jika Ollama memakai port lain, set `OLLAMA_URL` ke alamat server lokal.
-Pengaturan eksperimen adalah Qwen3:4B, bge-m3, temperatur 0, dan 8 chunk. Baseline Qwen menerima pertanyaan tanpa konteks dan memakai
-skema JSON dengan satu kolom jawaban. `PYTHONHASHSEED=0` mengunci urutan pemrosesan
-himpunan. Di Windows PowerShell, gunakan `$env:PYTHONHASHSEED = "0"` sebagai pengganti `export`.
+Run pertama akan lebih lama karena embedding seluruh chunk dihitung dulu lalu di-cache di folder `indeks/`.
 
-Setiap keluaran yang berhasil langsung disimpan ke `eval/hasil_evaluasi.json`.
-Snapshot memuat 15 keluaran Prolog, 24 keluaran Qwen tanpa retrieval,
-24 keluaran RAG, dan 11 ablasi pendahuluan. Nilai resmi diisi setelah review kelompok.
-Jalankan evaluasi secara berurutan dari satu proses. Gunakan `--id` untuk memilih ID
-dan `--ulang` untuk mengulang keluaran yang sudah tersimpan. Dari hasil yang disertakan
-di repo, perintah tanpa `--ulang` melanjutkan pekerjaan dari checkpoint. Jika keluaran berubah,
-nilai manual terkait perlu diperiksa kembali. Baseline Prolog hanya diuji untuk CQ
-dan parafrase. Q16 juga diverifikasi terhadap snapshot Prolog dan dicatat di kolom verifikasi.
-Kolom `verifikasi.status` menandai hasil yang konsisten, bertentangan, abstain, atau
-tidak dapat dinilai pada jawaban yang cocok dengan pemetaan kueri. Pemetaan
-memakai teks pertanyaan yang tersimpan di `eval/kueri_prolog.json`. Verifikasi
-jawaban individual melalui alur berikut.
+Contoh output
+
+```json
+{
+  "pertanyaan": "Apakah villager_andi tergolong LibrarianWorker atau pekerja pustakawan?",
+  "jawaban": "Ya, villager_andi tergolong LibrarianWorker karena memiliki profesi LibrarianProfession.",
+  "abstain": false,
+  "sitasi": ["S6_c02", "S5_c05"],
+  "langkah_penalaran": [
+    {
+      "klaim": "villager_andi memiliki profesi LibrarianProfession.",
+      "sitasi": ["S6_c02"],
+      "aturan": null
+    },
+    {
+      "klaim": "Berdasarkan R5, villager yang memiliki profesi LibrarianProfession diklasifikasikan sebagai LibrarianWorker.",
+      "sitasi": ["S5_c05"],
+      "aturan": "R5"
+    }
+  ],
+  "chunk_terambil": [
+    "S6_c02",
+    "S5_c05",
+    "S5_c10",
+    "S4_c02",
+    "S5_c06",
+    "S5_c12",
+    "S5_c02",
+    "S5_c01"
+  ]
+}
+```
+
+| Field               | Isi                                                                                      |
+| ------------------- | ---------------------------------------------------------------------------------------- |
+| `jawaban`           | Jawaban akhir, atau alasan penolakan kalau abstain                                       |
+| `abstain`           | `true` kalau bukti di korpus tidak cukup                                                 |
+| `sitasi`            | ID chunk yang mendukung jawaban                                                          |
+| `langkah_penalaran` | Reasoning chain. Tiap langkah punya klaim, citation sendiri, dan ID aturan kalau relevan |
+| `chunk_terambil`    | Semua chunk hasil retrieval                                                              |
+
+Mode `--tanpa-retrieval` hanya mengeluarkan `pertanyaan` dan `jawaban`. Kalau format output tidak valid, peringatan akan muncul di stderr.
+
+### Chat UI
+
+```bash
+python src/ui.py
+```
+
+Browser akan terbuka di `http://127.0.0.1:8501`. UI menampilkan jawaban, reasoning chain, dan citation yang bisa diklik untuk membuka isi chunk. Mode tanpa retrieval dan exclude chunk juga tersedia.
+
+### Verifikasi dengan Prolog
+
+Jawaban klasifikasi dari RAG bisa dicek ulang terhadap knowledge base Prolog Milestone 1 (`data/prolog/`). Hasilnya `konsisten`, `bertentangan`, `abstain`, atau `tidak_dapat_dinilai`.
 
 ```bash
 python src/ask.py "Apakah villager_andi termasuk EliteBookTrader?" | python src/verifikasi.py
 ```
 
-Opsi `--pilot` menjalankan ablasi pendahuluan pada jawaban bersitasi sebelum
-penilaian manual. Ringkasan hanya menghitung ablasi jika jawaban awal dinilai benar.
+Pertanyaan yang bisa diverifikasi adalah yang terdaftar di `eval/kueri_prolog.json`.
 
-- Anggota 1 meninjau CQ dan parafrase, Anggota 2 meninjau *twist*, dan Anggota 3
-  meninjau *tak_terjawab* serta *multi_sumber*. Semua anggota meninjau bank dan kunci.
-- Isi `benar_prolog`, `benar_rag`, dan `benar_tanpa_retrieval` dengan boolean setelah
-  pemeriksaan manual. Biarkan nilai `null` untuk keluaran yang belum dinilai.
-  Gunakan salinan hasil yang sama dan bagi ID antaranggota. Gabungkan salinan dengan
-  `python src/ringkasan_evaluasi.py --gabung review_1.json review_2.json review_3.json`.
-  Perintah ini berhenti sebelum menyimpan jika keluaran berbeda atau penilaian bertentangan.
-- Untuk setiap RAG yang salah, isi `kategori_kesalahan` dengan salah satu nilai
-  `retrieval gagal`, `konteks diabaikan`, `penalaran salah`, `halusinasi`,
-  atau `gagal abstain`. Isi `catatan` dengan bukti dari jawaban dan chunk.
-- Untuk setiap ablasi, isi `faithfulness.putusan` dengan `berubah`, `abstain`,
-  atau `tetap_benar` berdasarkan makna jawaban. Catat bukti alternatif yang terambil
-  kembali di `faithfulness.catatan` jika ada.
-
-## Pengumpulan
-
-Untuk demo, Q17 memperlihatkan perbedaan jawaban pada aturan batas saldo, Q20
-memperlihatkan *abstain*, dan Q07 memperlihatkan rantai aturan klasifikasi.
-Rekam keluaran JSON dan buka chunk yang dirujuk untuk menjelaskan langkah penalaran.
-
-Setelah seluruh komponen selesai, buat final release dengan tag versi final sebelum batas waktu pengumpulan.
+### Uji retrieval
 
 ```bash
-git tag v1.0-final
-git push origin v1.0-final
+python src/uji_retrieval.py --k 8
+python src/uji_retrieval.py --tanpa graf ontologi --rinci
 ```
 
-Setelah itu buat release dari tag tersebut melalui halaman Releases di GitHub. Asisten hanya menilai isi repositori pada tag final tersebut.
+`--tanpa` mematikan komponen retrieval tertentu (`semantik`, `leksikal`, `graf`, `ontologi`) untuk ablation.
 
-## Catatan
+## Evaluasi
 
-- Jangan memasukkan berkas model atau indeks vektor ke repositori.
-- Jika Qwen menampilkan proses berpikir panjang sebelum menjawab, starter kit sudah mematikan mode tersebut melalui opsi `think`. Bagian `<think>` yang masih muncul juga dibuang secara otomatis.
-- Korpus PDF diproses dengan PyMuPDF dari `requirements.txt`.
+Bank pertanyaan ada di `eval/pertanyaan.json`, berisi 24 pertanyaan dalam lima kategori.
 
-## Identitas Kelompok
+| Jenis          | Jumlah | Keterangan                                    |
+| -------------- | ------ | --------------------------------------------- |
+| `cq`           | 11     | Seluruh competency question                   |
+| `parafrase`    | 4      | CQ dengan susunan kata berbeda                |
+| `twist`        | 3      | Bergantung pada house rules                   |
+| `tak_terjawab` | 3      | Jawabannya tidak ada di korpus, harus abstain |
+| `multi_sumber` | 3      | Butuh informasi dari beberapa chunk           |
 
-| | |
-| --- | --- |
-| Nomor kelompok | 03 |
-| Anggota | Sabilul Huda (13523072), Farrel Athalla Putra (13523118), Naomi Risaka Sitorus (13523122) |
-| Model Qwen | qwen3:4b (4 miliar parameter) |
-| Model embedding | bge-m3 |
-| Tautan video | Menunggu rekaman kelompok |
+### Menjalankan eksperimen
+
+Set `PYTHONHASHSEED=0` dulu supaya urutan proses konsisten.
+
+```bash
+export PYTHONHASHSEED=0          # PowerShell: $env:PYTHONHASHSEED = "0"
+
+python src/evaluasi.py --sistem prolog
+python src/evaluasi.py --sistem tanpa_retrieval
+python src/evaluasi.py --sistem rag
+python src/evaluasi.py --faithfulness Q01 Q02 Q04 Q05
+python src/ringkasan_evaluasi.py
+```
+
+- `--sistem prolog` hanya menjalankan pertanyaan `cq` dan `parafrase` melalui query `classify/2`.
+- `--faithfulness` menjalankan ulang pertanyaan dengan semua chunk yang dicite dibuang. Hanya berlaku untuk jawaban RAG yang sudah dinilai benar. Tambahkan `--pilot` untuk menjalankannya sebelum penilaian manual.
+- `--id Q01 Q07` membatasi run ke ID tertentu, dan `--ulang` memaksa run ulang. Tanpa `--ulang`, run berikutnya melanjutkan dari checkpoint.
+- `ringkasan_evaluasi.py` mencetak tabel akurasi per jenis untuk ketiga sistem, jumlah error per kategori, dan hasil faithfulness.
+
+### Hasil
+
+Semua output tersimpan di `eval/hasil_evaluasi.json`, termasuk penilaian manual.
+
+| Field                                                | Isi                                                                                           |
+| ---------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| `benar_prolog`, `benar_rag`, `benar_tanpa_retrieval` | Penilaian manual benar atau salah                                                             |
+| `kategori_kesalahan`                                 | `retrieval gagal`, `konteks diabaikan`, `penalaran salah`, `halusinasi`, atau `gagal abstain` |
+| `verifikasi`                                         | Hasil pengecekan jawaban RAG terhadap Prolog                                                  |
+| `faithfulness.putusan`                               | `berubah`, `abstain`, atau `tetap_benar` setelah chunk yang dicite dibuang                    |
+
+## Struktur Repository
+
+```
+src/
+  config.py               konfigurasi model, path, dan top-k
+  llm.py                  koneksi Ollama, chat() dan embed()
+  korpus.py               parsing dokumen dan chunking
+  ontologi.py             parsing ontologi OWL dan query expansion
+  graf.py                 knowledge graph dari ontologi dan chunk
+  retrieval.py            hybrid retrieval dan RRF
+  rag.py                  ambil_chunk, prompt, buat_jawaban, validasi output
+  format_keluaran.py      validasi format output
+  ask.py                  CLI
+  ui.py                   chat UI berbasis browser
+  verifikasi.py           verifikasi jawaban dengan Prolog
+  evaluasi.py             runner eksperimen
+  ringkasan_evaluasi.py   ringkasan hasil evaluasi
+  uji_retrieval.py        evaluasi dan ablation retrieval
+data/
+  sumber/                 dokumen sumber S1 sampai S6
+  chunks.jsonl            korpus hasil chunking
+  K03_M1P1_ontologi.owl   ontologi Milestone 1
+  prolog/                 knowledge base Prolog Milestone 1
+eval/
+  pertanyaan.json         bank pertanyaan evaluasi
+  hasil_evaluasi.json     output semua sistem dan penilaian manual
+  kueri_prolog.json       mapping pertanyaan ke query Prolog
+doc/                      laporan
+assets/                   gambar untuk UI
+```

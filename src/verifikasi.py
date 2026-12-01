@@ -1,4 +1,3 @@
-"""Verifikasi klasifikasi terhadap snapshot Milestone 1."""
 import argparse
 import json
 import re
