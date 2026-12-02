@@ -1,4 +1,7 @@
-# K03_M2 · Minecraft Village Trading League RAG
+<div align="center">
+  <h1>Minecraft Villager Trading League RAD</h1>
+  <p><em>Proyek ini dibuat untuk memenuhi Tugas Besar IF4070 Representasi Pengetahuan dan Penalaran Milestone 2</em></p>
+</div>
 
 Sistem retrieval-augmented generation (RAG) untuk menjawab pertanyaan seputar pasar villager Minecraft, mulai dari klasifikasi villager, izin dagang, sampai house rules pasar komunitas. Setiap jawaban dilengkapi explanation terstruktur berupa citation ke chunk korpus dan reasoning chain yang merujuk ID aturan (R1 sampai R17).
 
