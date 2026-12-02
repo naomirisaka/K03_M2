@@ -1,5 +1,5 @@
 <div align="center">
-  <h1>Minecraft Villager Trading League RAD</h1>
+  <h1>Minecraft Villager Trading League RAG</h1>
   <p><em>Proyek ini dibuat untuk memenuhi Tugas Besar IF4070 Representasi Pengetahuan dan Penalaran Milestone 2</em></p>
 </div>
 
